@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DaysPastEmbryoTransferCalculatorRouteImport } from './routes/days-past-embryo-transfer-calculator'
 import { Route as EggFreezingTrackerRouteImport } from './routes/egg-freezing-tracker'
+import { Route as FactsRouteImport } from './routes/facts'
 import { Route as FrozenEmbryoTransferRouteImport } from './routes/frozen-embryo-transfer'
 import { Route as IvfMedicationCostCalculatorRouteImport } from './routes/ivf-medication-cost-calculator'
 import { Route as IvfMedicationTrackerRouteImport } from './routes/ivf-medication-tracker'
@@ -41,6 +42,11 @@ const DaysPastEmbryoTransferCalculatorRoute =
 const EggFreezingTrackerRoute = EggFreezingTrackerRouteImport.update({
   id: '/egg-freezing-tracker',
   path: '/egg-freezing-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactsRoute = FactsRouteImport.update({
+  id: '/facts',
+  path: '/facts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FrozenEmbryoTransferRoute = FrozenEmbryoTransferRouteImport.update({
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/facts': typeof FactsRoute
   '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
@@ -182,6 +189,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/facts': typeof FactsRoute
   '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
@@ -207,6 +215,7 @@ export interface FileRoutesById {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/facts': typeof FactsRoute
   '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
+    | '/facts'
     | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
     | '/ivf-medication-tracker'
@@ -256,6 +266,7 @@ export interface FileRouteTypes {
   to:
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
+    | '/facts'
     | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
     | '/ivf-medication-tracker'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
+    | '/facts'
     | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
     | '/ivf-medication-tracker'
@@ -305,6 +317,7 @@ export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
   DaysPastEmbryoTransferCalculatorRoute: typeof DaysPastEmbryoTransferCalculatorRoute
   EggFreezingTrackerRoute: typeof EggFreezingTrackerRoute
+  FactsRoute: typeof FactsRoute
   FrozenEmbryoTransferRoute: typeof FrozenEmbryoTransferRoute
   IvfMedicationCostCalculatorRoute: typeof IvfMedicationCostCalculatorRoute
   IvfMedicationTrackerRoute: typeof IvfMedicationTrackerRoute
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/egg-freezing-tracker'
       fullPath: '/egg-freezing-tracker'
       preLoaderRoute: typeof EggFreezingTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facts': {
+      id: '/facts'
+      path: '/facts'
+      fullPath: '/facts'
+      preLoaderRoute: typeof FactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/frozen-embryo-transfer': {
@@ -512,6 +532,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
   DaysPastEmbryoTransferCalculatorRoute: DaysPastEmbryoTransferCalculatorRoute,
   EggFreezingTrackerRoute: EggFreezingTrackerRoute,
+  FactsRoute: FactsRoute,
   FrozenEmbryoTransferRoute: FrozenEmbryoTransferRoute,
   IvfMedicationCostCalculatorRoute: IvfMedicationCostCalculatorRoute,
   IvfMedicationTrackerRoute: IvfMedicationTrackerRoute,

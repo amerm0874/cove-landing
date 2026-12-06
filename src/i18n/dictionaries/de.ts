@@ -469,39 +469,59 @@ export const de: Dictionary = {
   faqPage: {
     eyebrow: "Cove IVF",
     heading: "Häufig gestellte Fragen",
-    intro: "Klare Antworten dazu, was Cove erfasst, was es kostet und wie es sich von einer allgemeinen Zyklus-App unterscheidet.",
+    intro: "Klare Antworten dazu, was Cove IVF erfasst, welche Behandlungen es unterstützt, was es kostet und was es nicht tut.",
     items: [
       {
-        q: "Was ist Cove und für wen ist es?",
-        a: "Cove ist eine mobile App für Menschen, die aktuell in einem IVF-Zyklus (In-vitro-Fertilisation) sind. Sie organisiert Medikamentenplan, Spritzen, Termine und Zyklusverlauf an einem Ort. Sie ist speziell für Kinderwunsch-Patientinnen gebaut — nicht für allgemeine Zyklusbeobachtung, Eisprung-Tracking oder das Tracken beim natürlichen Kinderwunsch. Wenn du noch nicht in einem aktiven Behandlungszyklus bist, passt eine allgemeine Zyklus-App besser zu dir als Cove.",
+        q: "Was ist Cove IVF und für wen ist es?",
+        a: "Cove IVF ist eine Handy-App, die den Medikamentenplan deiner Klinik in bestätigte Dosis- und Auslösespritzen-Erinnerungen für IVF, IUI, Eizellen-Einfrieren und Kryotransfer (FET) verwandelt. Sie ist für Menschen in einer klinisch begleiteten Kinderwunschbehandlung. Außerdem hält sie Injektionsstellen, Termine, Blutwerte, Embryo-Updates, Kosten und Notizen an einem Ort. Sie ist kein Perioden-, Eisprung- oder Kinderwunsch-Zyklustracker.",
       },
       {
-        q: "Erfasst es IVF-Medikamente und -Spritzen?",
-        a: "Ja. Du kannst das Protokollblatt deiner Klinik fotografieren, und Cove strukturiert es in einen tagesgenauen Medikamentenplan mit Erinnerungen für jede Dosis. Es erfasst auch Einstichstellen zum Wechseln und enthält eine eigene Erinnerung für die Auslösespritze mit Countdown und diskreten, ansteigenden Mitteilungen. Ändert deine Klinik eine Dosis, aktualisierst du sie einmal, und die heutige Karte, künftige Erinnerungen und dein Verlauf ziehen nach.",
+        q: "Welche App eignet sich am besten, um IVF-Spritzen zu verfolgen?",
+        a: "Das hängt davon ab, was du verfolgen willst. Wenn deine größte Sorge ist, jede Spritze richtig und pünktlich zu setzen, ist Cove IVF genau dafür gebaut. Du fügst den Medikamentenplan deiner Klinik einmal hinzu, bestätigst ihn Zeile für Zeile, und Cove erinnert dich an jede Dosis, bis du sie als erledigt markierst. Es gibt eine Auslösespritzen-Erinnerung, die sich wiederholt, bis du bestätigst, eine Körperkarte zum Wechseln der Injektionsstellen und eine Liste deiner vorrätigen Medikamente. Verfügbar für iPhone und Android.",
       },
       {
-        q: "Funktioniert es für mehrere Zyklen?",
-        a: "Ja. Cove bewahrt deinen Zyklusverlauf — Medikamente, Dosen und Ergebnisse — über mehr als einen IVF-Zyklus, sodass du bei einem zweiten oder dritten Zyklus auf einen früheren zurückblicken kannst, statt bei null anzufangen.",
+        q: "Gibt es eine App, die meinen IVF-Protokollplan lesen kann?",
+        a: "Ja. In Cove IVF kannst du den Medikamenten- oder Protokollplan deiner Klinik fotografieren, eintippen oder einsprechen. Cove erstellt daraus einen Entwurf und zeigt dir jede Zeile zum Abgleich mit dem Original, bevor etwas gespeichert wird. Automatisches Lesen kann Fehler machen, deshalb bleibt der Plan deiner Klinik immer maßgeblich. Das Foto wird nach der Verarbeitung nicht gespeichert.",
+      },
+      {
+        q: "Funktioniert Cove IVF für Eizellen-Einfrieren, IUI oder Kryotransfer (FET)?",
+        a: "Ja. Cove IVF unterstützt IVF (einschließlich ICSI), IUI, Eizellen-Einfrieren und Kryotransfer. Es passt zu jeder Behandlung, bei der deine Klinik dir einen Medikamentenplan, Termine und Kontrollergebnisse gibt. Embryo-Funktionen wie der Bericht von der Punktion bis zu den Embryonen und die Embryo-Zeitleiste sind da, wenn deine Behandlung sie umfasst.",
+      },
+      {
+        q: "Erfasst die App IVF-Medikamente und Spritzen?",
+        a: "Ja. Du bekommst eine tägliche Medikamentenübersicht mit einer Erinnerung für jede Dosis, einen optionalen neutralen Sperrbildschirm-Text, der Medikamentennamen verbirgt, eine Körperkarte für Injektionsstellen und eine Liste vorrätiger Medikamente. Die Auslösespritzen-Erinnerung wiederholt sich, bis du sie bestätigst. Auf dem iPhone ist sie eine zeitkritische Mitteilung, kein kritischer Hinweis, und übergeht daher den Stummschalter nicht; auf Android kann sie bildschirmfüllend erscheinen. Stell für die Auslösespritze zusätzlich einen Wecker. Ändert deine Klinik eine Dosis, aktualisierst du sie einmal und die künftigen Erinnerungen folgen.",
+      },
+      {
+        q: "Was erfasst Cove IVF sonst noch?",
+        a: "Termine; Blutwerte und Ultraschall (E2, LH, P4, FSH, Schleimhaut und Follikel), wie deine Klinik sie mitteilt; einen Bericht von der Punktion bis zu den Embryonen und eine Embryo-Zeitleiste Tag für Tag; Behandlungskosten; ein Tagebuch und Trinkmenge; und einen Countdown für die zwei Wartewochen mit einer 1-Minuten-Atemübung. Der Partner-Modus teilt nur die Phase und Termine, die du auswählst. Cycle Pal ist ein optionaler Einzelchat mit einer anderen Nutzerin, die deine Sprache spricht, und beginnt erst, wenn ihr beide zustimmt.",
+      },
+      {
+        q: "Ist Cove IVF kostenlos?",
+        a: "Der Download von Cove IVF ist kostenlos, die Funktionen erfordern ein Abo: 12,99 $ pro Monat, 39,99 $ alle 6 Monate oder 64,99 $ pro Jahr (lokale Preise können je nach Land abweichen). Das 6-Monats-Abo enthält eine 3-tägige kostenlose Testphase. Die Preise sind auf iPhone und Android gleich, und du kannst jederzeit in den Abo-Einstellungen von App Store oder Google Play kündigen.",
+      },
+      {
+        q: "Gibt Cove IVF medizinischen Rat?",
+        a: "Nein. Cove IVF ist ein Organisationswerkzeug, kein Medizinprodukt. Es stellt keine Diagnosen, sagt keine Ergebnisse voraus und schlägt nie eine Dosis vor, berechnet oder ändert sie. Labor- und Embryo-Ergebnisse werden genau so angezeigt, wie deine Klinik sie mitteilt, ohne sie als gut oder schlecht zu bewerten. Jede medizinische Entscheidung trifft deine Klinik.",
+      },
+      {
+        q: "Gibt es Cove IVF für Android?",
+        a: "Ja. Cove IVF gibt es für iPhone (App Store) und Android (Google Play), mit denselben Funktionen, Preisen und Sprachen.",
+      },
+      {
+        q: "In welchen Sprachen gibt es Cove IVF?",
+        a: "Auf iPhone und Android ist die App auf Englisch, Arabisch, Deutsch, Französisch, Spanisch, Hebräisch, Japanisch, Portugiesisch und vereinfachtem Chinesisch verfügbar.",
+      },
+      {
+        q: "Wie unterscheidet sich Cove IVF von Embie, Embraya oder Berry?",
+        a: "Alle helfen durch die Kinderwunschbehandlung, und Funktionen ändern sich oft, also prüfe die aktuelle Store-Seite jeder App. Worauf Cove IVF setzt: den Medikamentenplan deiner Klinik per Foto, Text oder Sprache lesen und Zeile für Zeile bestätigen; eine Auslösespritzen-Erinnerung, die sich wiederholt, bis du bestätigst; Ergebnisse ohne Gut/Schlecht-Farben und ohne Prognosen; ein Partner-Modus, der nur teilt, was du auswählst; und eine App in neun Sprachen, darunter Arabisch und Hebräisch. Wenn du ein Community-Forum oder klinikgebundene Betreuung suchst, passt eine andere App vielleicht besser.",
       },
       {
         q: "Sind meine Daten privat?",
-        a: "Deine Behandlungsdaten bleiben privat, verschlüsselt, werden nie verkauft und nie für Werbung weitergegeben. Cove nutzt ein Messwerkzeug (AppsFlyer), das Geräte- und Kampagnendaten erhebt, um zu verstehen, welche Anzeige dich zur App brachte. Es erhält weder deine Medikamente noch Laborwerte noch dein Tagebuch. Wir zeigen keine Werbung in der App. Du kannst dein Konto und seine Daten jederzeit in der App dauerhaft löschen. Protokollfotos werden zum Lesen deines Plans verarbeitet und danach nicht aufbewahrt. Details in der vollständigen Datenschutzerklärung.",
+        a: "Deine Behandlungsdaten werden bei der Übertragung und Speicherung verschlüsselt, nie verkauft und nie für Werbung geteilt. Es gibt keine Werbung in der App. Cove nutzt ein Messtool (AppsFlyer), das Geräte- und Kampagnendaten erfasst, um zu sehen, welche Kampagnen Installationen bringen; es erhält keine Medikamente, Laborwerte oder Tagebucheinträge. Fotos des Medikamentenplans werden verarbeitet und nicht gespeichert. Cycle-Pal-Nachrichten sind nicht Ende-zu-Ende-verschlüsselt. Du kannst dein Konto und deine Daten in der App dauerhaft löschen. Details in der Datenschutzerklärung.",
       },
       {
-        q: "Was kostet es?",
-        a: "Cove bietet automatisch verlängerbare Abonnements. Lokaler Preis, Abrechnungszeitraum, Funktionen und ein gegebenenfalls verfügbares Probeangebot werden vor dem Kauf angezeigt. Angebote hängen vom Store und der Berechtigung ab; prüfe Gesamtbetrag und Verlängerungsbedingungen.",
-      },
-      {
-        q: "Gibt es eine Android-Version?",
-        a: "Ja. Cove ist jetzt für iPhone und Android verfügbar — lade es im App Store oder bei Google Play.",
-      },
-      {
-        q: "Ist das ein Medizinprodukt?",
-        a: "Nein. Cove ist ein Organisationswerkzeug, kein Medizinprodukt. Es stellt keine Diagnose, sagt keine Ergebnisse voraus und schlägt deine Dosen nie vor, passt sie nie an und deutet sie nie. Es bietet nie medizinische Beratung — deine Klinik trifft jede medizinische Entscheidung, und du solltest stets die Anweisungen deiner Klinik über allem in der App befolgen.",
-      },
-      {
-        q: "Wie unterscheidet es sich von einer allgemeinen Zyklus-App wie Flo oder Premom?",
-        a: "Allgemeine Zyklus-Apps wie Flo oder Premom sind darauf ausgelegt, Eisprung und fruchtbare Tage für Menschen mit natürlichem Kinderwunsch vorherzusagen — Zyklustag-Prognosen, Basaltemperatur, Zervixschleim, LH-Teststreifen. Nichts davon gilt, sobald du in einem IVF-Zyklus bist, in dem dein Plan vom Protokoll deiner Klinik bestimmt wird, nicht von deinen eigenen Zyklussignalen. Cove ist um das umgekehrte Problem gebaut: ein von der Klinik gesteuertes Protokoll mit mehreren Medikamenten, genauem Dosiszeitpunkt, Einstichstellen, Terminen und Monitoring-Ergebnissen, die sich ändern, wenn deine Klinik den Plan anpasst. Bist du nicht in Behandlung, ist eine allgemeine App das richtige Werkzeug. Bist du in einem IVF-Zyklus, ist Cove genau für diese Situation gebaut.",
+        q: "Wie unterscheidet es sich von einem allgemeinen Zyklustracker wie Flo oder Premom?",
+        a: "Allgemeine Zyklustracker wie Flo oder Premom sagen Eisprung und fruchtbare Tage für Menschen voraus, die auf natürlichem Weg schwanger werden möchten. In einer Behandlung legt dagegen die Klinik den Plan fest. Dafür ist Cove IVF gebaut: ein klinikgesteuerter Plan mit mehreren Medikamenten, genauen Zeiten, Injektionsstellen, Terminen und Kontrollergebnissen, die sich ändern, wenn die Klinik den Plan anpasst. Wenn du nicht in Behandlung bist, ist ein allgemeiner Tracker das bessere Werkzeug.",
       },
     ],
   },

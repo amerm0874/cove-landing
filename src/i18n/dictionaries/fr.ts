@@ -469,39 +469,59 @@ export const fr: Dictionary = {
   faqPage: {
     eyebrow: "Cove IVF",
     heading: "Foire aux questions",
-    intro: "Des réponses claires sur ce que Cove suit, son prix et sa différence avec une appli de fertilité générale.",
+    intro: "Des réponses claires sur ce que Cove IVF suit, les traitements qu'il prend en charge, son prix et ce qu'il ne fait pas.",
     items: [
       {
-        q: "Qu’est-ce que Cove et à qui s’adresse-t-il ?",
-        a: "Cove est une appli mobile pour les personnes actuellement dans un cycle de FIV (fécondation in vitro). Elle organise votre planning de médicaments, vos injections, vos rendez-vous et l’historique de cycle en un seul endroit. Elle est conçue spécifiquement pour les patientes en FIV — pas pour le suivi de fertilité général, le suivi d’ovulation ou l’essai bébé naturel. Si vous n’êtes pas encore dans un cycle de traitement actif, une appli de fertilité générale vous conviendra mieux que Cove.",
+        q: "Qu'est-ce que Cove IVF et à qui s'adresse-t-il ?",
+        a: "Cove IVF est une appli mobile qui transforme la feuille de traitement de votre clinique en rappels confirmés de doses et d'injection de déclenchement pour la FIV, l'IIU, la congélation d'ovocytes et le transfert d'embryons congelés (TEC). Elle s'adresse aux personnes en parcours de PMA suivi par une clinique. Elle garde aussi les sites d'injection, les rendez-vous, les prises de sang, les nouvelles des embryons, les coûts et les notes au même endroit. Ce n'est pas une appli de suivi des règles, de l'ovulation ou d'essai bébé naturel.",
       },
       {
-        q: "Suit-il les médicaments et injections de FIV ?",
-        a: "Oui. Vous pouvez photographier la feuille de protocole de votre clinique et Cove la structure en un plan de médicaments jour par jour, avec des rappels pour chaque dose. Il suit aussi les sites d’injection pour les alterner, et inclut un rappel dédié à la piqûre de déclenchement avec compte à rebours et notifications discrètes et croissantes. Quand votre clinique change une dose, vous la mettez à jour une fois et cela met à jour la carte du jour, les rappels futurs et votre historique.",
+        q: "Quelle est la meilleure appli pour suivre les injections de FIV ?",
+        a: "Cela dépend de ce que vous voulez suivre, mais si votre priorité est de faire chaque injection correctement et à l'heure, Cove IVF est conçu exactement pour ça. Vous ajoutez une fois la feuille de traitement de votre clinique, vous la confirmez ligne par ligne, et Cove vous rappelle chaque dose jusqu'à ce que vous la marquiez comme faite. Le rappel de l'injection de déclenchement se répète jusqu'à confirmation, une carte du corps aide à alterner les sites d'injection, et une liste suit les médicaments que vous avez en stock. Disponible sur iPhone et Android.",
       },
       {
-        q: "Fonctionne-t-il pour plusieurs cycles ?",
-        a: "Oui. Cove conserve votre historique de cycles — médicaments, doses et résultats — sur plus d’un cycle de FIV, si bien que pour un deuxième ou troisième cycle vous pouvez revoir ce qui s’est passé au précédent au lieu de repartir de zéro.",
+        q: "Existe-t-il une appli qui lit ma feuille de protocole FIV ?",
+        a: "Oui. Dans Cove IVF, vous pouvez photographier la feuille de traitement ou de protocole de votre clinique, la saisir ou la dicter. Cove en fait un planning provisoire et vous montre chaque ligne à vérifier avec la feuille avant tout enregistrement. La lecture automatique peut se tromper : la feuille de votre clinique reste toujours la référence. La photo n'est pas conservée après traitement.",
+      },
+      {
+        q: "Cove IVF fonctionne-t-il pour la congélation d'ovocytes, l'IIU ou le transfert d'embryons congelés (TEC) ?",
+        a: "Oui. Cove IVF prend en charge la FIV (y compris l'ICSI), l'IIU, la congélation d'ovocytes et le transfert d'embryons congelés. Il convient à tout traitement où votre clinique vous donne un planning de médicaments, des rendez-vous et des résultats de monitorage. Les fonctions embryons, comme le bilan de la ponction aux embryons et la chronologie des embryons, sont là quand votre traitement les inclut.",
+      },
+      {
+        q: "Suit-il les médicaments et les injections de FIV ?",
+        a: "Oui. Vous avez la liste quotidienne de vos médicaments avec un rappel pour chaque dose, un texte neutre optionnel sur l'écran verrouillé qui masque le nom des médicaments, une carte du corps pour les sites d'injection et une liste des médicaments en stock. Le rappel de l'injection de déclenchement se répète jusqu'à confirmation. Sur iPhone, c'est une notification urgente, pas une alerte critique : elle ne passe donc pas outre le mode silencieux ; sur Android, elle peut s'afficher en plein écran. Programmez aussi une alarme de secours pour le déclenchement. Quand votre clinique change une dose, vous la modifiez une fois et les rappels suivants s'adaptent.",
+      },
+      {
+        q: "Que suit encore Cove IVF ?",
+        a: "Les rendez-vous ; les prises de sang et échographies (E2, LH, P4, FSH, endomètre et follicules) telles que votre clinique vous les transmet ; un bilan de la ponction aux embryons et une chronologie jour par jour des embryons ; les coûts du traitement ; un journal et l'hydratation ; et un compte à rebours pour l'attente des deux semaines avec un exercice de respiration d'une minute. Le mode Partenaire partage seulement la phase et les rendez-vous que vous choisissez. Cycle Pal est une discussion individuelle optionnelle avec une autre utilisatrice qui parle votre langue, lancée seulement si vous acceptez toutes les deux.",
+      },
+      {
+        q: "Cove IVF est-il gratuit ?",
+        a: "Le téléchargement de Cove IVF est gratuit, et ses fonctions nécessitent un abonnement : 12,99 $ par mois, 39,99 $ tous les 6 mois ou 64,99 $ par an (les prix locaux peuvent varier selon le pays). L'abonnement de 6 mois inclut un essai gratuit de 3 jours. Les prix sont les mêmes sur iPhone et Android, et vous pouvez annuler à tout moment dans les réglages d'abonnement de l'App Store ou de Google Play.",
+      },
+      {
+        q: "Cove IVF donne-t-il des conseils médicaux ?",
+        a: "Non. Cove IVF est un outil d'organisation, pas un dispositif médical. Il ne pose pas de diagnostic, ne prédit pas les résultats et ne suggère, ne calcule ni ne modifie jamais une dose. Il affiche les résultats d'analyses et d'embryons exactement comme votre clinique les communique, sans les qualifier de bons ou mauvais. Votre clinique prend toutes les décisions médicales.",
+      },
+      {
+        q: "Cove IVF est-il disponible sur Android ?",
+        a: "Oui. Cove IVF est disponible sur iPhone (App Store) et Android (Google Play), avec les mêmes fonctions, prix et langues.",
+      },
+      {
+        q: "Dans quelles langues Cove IVF est-il disponible ?",
+        a: "Sur iPhone et Android, l'appli est disponible en anglais, arabe, allemand, français, espagnol, hébreu, japonais, portugais et chinois simplifié.",
+      },
+      {
+        q: "En quoi Cove IVF est-il différent d'Embie, Embraya ou Berry ?",
+        a: "Toutes aident pendant un parcours de PMA, et leurs fonctions changent souvent : consultez la fiche actuelle de chaque appli dans le store. Ce sur quoi Cove IVF se concentre : lire la feuille de traitement de votre clinique par photo, saisie ou voix, avec confirmation ligne par ligne ; un rappel de déclenchement qui se répète jusqu'à confirmation ; des résultats affichés sans couleurs bon/mauvais ni prédictions ; un mode Partenaire qui ne partage que ce que vous choisissez ; et une appli en neuf langues, dont l'arabe et l'hébreu. Si vous cherchez un forum communautaire ou un suivi relié à une clinique, une autre appli vous conviendra peut-être mieux.",
       },
       {
         q: "Mes données sont-elles privées ?",
-        a: "Vos données de traitement restent privées, chiffrées, jamais vendues, jamais partagées pour la publicité. Cove utilise un outil de mesure (AppsFlyer) qui collecte des données d’appareil et de campagne pour comprendre quelle publicité vous a amenée à l’appli. Il ne reçoit ni vos médicaments, ni vos analyses, ni votre journal. Nous n’affichons aucune publicité dans l’appli. Vous pouvez supprimer définitivement votre compte et ses données depuis l’appli à tout moment. Les photos de feuille de protocole sont traitées pour lire votre planning et ne sont pas conservées après traitement. Voir la politique de confidentialité complète pour les détails.",
+        a: "Vos informations de traitement sont chiffrées en transit et au repos, ne sont jamais vendues et jamais partagées à des fins publicitaires. Il n'y a pas de publicité dans l'appli. Cove utilise un outil de mesure (AppsFlyer) qui collecte des données d'appareil et de campagne pour savoir quelles campagnes apportent des installations ; il ne reçoit ni vos médicaments, ni vos analyses, ni votre journal. Les photos de la feuille de traitement sont traitées puis non conservées. Les messages Cycle Pal ne sont pas chiffrés de bout en bout. Vous pouvez supprimer définitivement votre compte et vos données depuis l'appli. Voir la politique de confidentialité pour les détails.",
       },
       {
-        q: "Combien ça coûte ?",
-        a: "Cove propose des abonnements à renouvellement automatique. Le prix local, la période de facturation, les fonctionnalités et tout essai éligible sont affichés avant l’achat. Les offres varient selon le magasin et votre éligibilité ; vérifiez le montant total et les conditions de renouvellement.",
-      },
-      {
-        q: "Existe-t-il une version Android ?",
-        a: "Oui. Cove est disponible sur iPhone et Android — téléchargez-le sur l’App Store ou Google Play.",
-      },
-      {
-        q: "Est-ce un dispositif médical ?",
-        a: "Non. Cove est un outil d’organisation, pas un dispositif médical. Il ne diagnostique pas, ne prédit pas les résultats et ne suggère, n’ajuste ni n’interprète jamais vos doses. Il ne fournit jamais de conseil médical — votre clinique prend chaque décision médicale, et vous devez toujours suivre ses instructions plutôt que ce que dit l’appli.",
-      },
-      {
-        q: "En quoi est-il différent d’un suivi de fertilité général comme Flo ou Premom ?",
-        a: "Les applis de fertilité générales comme Flo ou Premom sont construites autour de la prédiction de l’ovulation et des fenêtres fertiles pour celles qui essaient de concevoir naturellement — prévisions de jour du cycle, température basale, glaire cervicale, tests LH. Rien de tout cela ne s’applique une fois en cycle de FIV, où votre planning est fixé par le protocole de votre clinique plutôt que par vos propres signaux. Cove est construit autour du problème inverse : un protocole dirigé par la clinique avec plusieurs médicaments, un horaire de dose précis, des sites d’injection, des rendez-vous et des résultats de monitorage qui évoluent à mesure que votre clinique ajuste votre plan. Si vous n’êtes pas en traitement, un suivi général est le bon outil. Si vous êtes en cycle de FIV, Cove est conçu pour cette situation précise.",
+        q: "En quoi est-ce différent d'une appli de fertilité générale comme Flo ou Premom ?",
+        a: "Les applis de fertilité générales comme Flo ou Premom prédisent l'ovulation et la fenêtre fertile pour les personnes qui essaient de concevoir naturellement. En traitement, c'est la clinique qui fixe le planning. Cove IVF est conçu pour cela : un plan dirigé par la clinique, avec plusieurs médicaments, des horaires précis, des sites d'injection, des rendez-vous et des résultats de monitorage qui changent quand la clinique ajuste le plan. Si vous n'êtes pas en traitement, une appli générale est l'outil le plus adapté.",
       },
     ],
   },

@@ -57,6 +57,7 @@ async function buildSitemapXml(): Promise<string> {
     ...staticUrls,
     `  <url><loc>${absolute("/days-past-embryo-transfer-calculator")}</loc></url>`,
     `  <url><loc>${absolute("/ivf-medication-cost-calculator")}</loc></url>`,
+    `  <url><loc>${absolute("/facts")}</loc><lastmod>2026-12-06</lastmod></url>`,
     // English-only search landing pages.
     ...LANDING_PAGES.map((page) => `  <url><loc>${absolute(page.path)}</loc><lastmod>${LANDING_LAST_REVIEWED}</lastmod></url>`),
     ...postUrls,
