@@ -480,11 +480,11 @@ export const en = {
     items: [
       {
         q: "What is Cove IVF and who is it for?",
-        a: "Cove IVF is an iPhone app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET. It is for people in clinic-directed fertility treatment. It also keeps injection sites, appointments, bloodwork, embryo updates, costs and notes in one place. It is not a period, ovulation or trying-to-conceive tracker.",
+        a: "Cove IVF is a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET. It is for people in clinic-directed fertility treatment. It also keeps injection sites, appointments, bloodwork, embryo updates, costs and notes in one place. It is not a period, ovulation or trying-to-conceive tracker.",
       },
       {
         q: "What is the best app to track IVF injections?",
-        a: "It depends on what you need to track, but if your main worry is getting every injection right and on time, Cove IVF is built for exactly that. You add your clinic's medication sheet once, confirm it line by line, and Cove reminds you of each dose until you mark it done. It has a repeating trigger-shot reminder, an injection-site body map for rotating sites, and a log of medications on hand. It's on iPhone now; Android is not released yet.",
+        a: "It depends on what you need to track, but if your main worry is getting every injection right and on time, Cove IVF is built for exactly that. You add your clinic's medication sheet once, confirm it line by line, and Cove reminds you of each dose until you mark it done. It has a repeating trigger-shot reminder, an injection-site body map for rotating sites, and a log of medications on hand. It's available on iPhone and Android.",
       },
       {
         q: "Is there an app that reads my IVF protocol sheet?",
@@ -496,7 +496,7 @@ export const en = {
       },
       {
         q: "Does it track IVF medications and injections?",
-        a: "Yes. You get a daily lineup of medications with a reminder for each dose, an optional generic lock-screen text that hides medication names, an injection-site body map, and a list of medications on hand. The trigger-shot reminder repeats until you confirm it. On iPhone it is a time-sensitive notification, not a critical alert, so it does not override the silent switch; set a backup alarm for the trigger shot too. When your clinic changes a dose, you update it once and future reminders follow.",
+        a: "Yes. You get a daily lineup of medications with a reminder for each dose, an optional generic lock-screen text that hides medication names, an injection-site body map, and a list of medications on hand. The trigger-shot reminder repeats until you confirm it. On iPhone it is a time-sensitive notification, not a critical alert, so it does not override the silent switch; on Android it can show full-screen. Set a backup alarm for the trigger shot too. When your clinic changes a dose, you update it once and future reminders follow.",
       },
       {
         q: "What else does Cove IVF track?",
@@ -504,7 +504,7 @@ export const en = {
       },
       {
         q: "Is Cove IVF free?",
-        a: "Cove IVF is free to download. Its features are offered through an auto-renewing subscription. The app shows your local price, billing period and any eligible trial before you subscribe, and you can cancel in your App Store settings.",
+        a: "Cove IVF is free to download, and its features need a subscription: $12.99/month, $39.99 every 6 months, or $64.99/year (USD; local prices may vary by country). The 6-month plan includes a 3-day free trial. Prices are the same on iPhone and Android. You can cancel any time in your App Store or Google Play subscription settings.",
       },
       {
         q: "Does Cove IVF give medical advice?",
@@ -512,11 +512,11 @@ export const en = {
       },
       {
         q: "Is Cove IVF on Android?",
-        a: "Not yet. Cove IVF is available now on iPhone. Android is not released; you can join the waitlist on this site to be told when it launches.",
+        a: "Yes. Cove IVF is available on both iPhone (App Store) and Android (Google Play), with the same features, prices and languages.",
       },
       {
         q: "What languages is Cove IVF available in?",
-        a: "The app is available in English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese and Simplified Chinese.",
+        a: "On both iPhone and Android, the app is available in English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese and Simplified Chinese.",
       },
       {
         q: "How is Cove IVF different from Embie, Embraya or Berry?",
@@ -551,7 +551,7 @@ export const en = {
       },
       {
         q: "What platforms is Cove on?",
-        a: "Cove IVF is available now on iPhone. Android is not released yet; join the waitlist on this site.",
+        a: "Cove IVF is available on both iPhone and Android.",
       },
       {
         q: "How do I delete my data?",

@@ -12,9 +12,10 @@ const path = "/facts";
 const LAST_UPDATED = "2026-12-06";
 const LAST_UPDATED_LABEL = "6 December 2026";
 const APP_STORE_LISTING = "https://apps.apple.com/app/id6788749556";
+const GOOGLE_PLAY_LISTING = "https://play.google.com/store/apps/details?id=com.mohamedamer.cove";
 
 export const ENTITY_LINE =
-  "Cove IVF is an iPhone app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET.";
+  "Cove IVF is a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET.";
 
 const title = "Cove IVF facts: what it is, who makes it, platforms and privacy";
 const description = ENTITY_LINE;
@@ -26,9 +27,8 @@ const KEY_FACTS: Fact[] = [
   { label: "What it is", value: "A patient app that organizes fertility treatment: medication schedule, reminders, injections, appointments, bloodwork, embryo updates and costs." },
   { label: "Treatments", value: "IVF (including ICSI), IUI, egg freezing and frozen embryo transfer (FET)" },
   { label: "Maker", value: "Mohamed Amer, independent developer" },
-  { label: "iPhone", value: "Available now on the Apple App Store" },
-  { label: "Android", value: "Not released yet. Waitlist on coveivf.life" },
-  { label: "Price", value: "Free to download. Features are offered through an auto-renewing subscription; the app shows the local price, billing period and any eligible trial before purchase." },
+  { label: "Platforms", value: "iPhone (App Store) and Android (Google Play), with the same features, prices and languages" },
+  { label: "Price", value: "Free to download; features require a subscription: $12.99/month, $39.99 every 6 months, or $64.99/year (USD; local prices may vary by country). The 6-month plan includes a 3-day free trial." },
   { label: "App languages", value: "English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese, Simplified Chinese" },
   { label: "Website", value: "www.coveivf.life" },
   { label: "Contact", value: "coveivf@gmail.com" },
@@ -37,7 +37,7 @@ const KEY_FACTS: Fact[] = [
 const FEATURES: string[] = [
   "Medication sheet capture by photo, typing or voice. Cove drafts a schedule and you confirm it line by line against your clinic's sheet before it is saved.",
   "Daily dose reminders, with optional generic lock-screen text that hides medication names.",
-  "Trigger-shot reminder that repeats until you confirm it. On iPhone it is a time-sensitive notification, not a critical alert, so set a backup alarm too.",
+  "Trigger-shot reminder that repeats until you confirm it. On iPhone it is a time-sensitive notification, not a critical alert; on Android it can show full-screen. Set a backup alarm too.",
   "Injection-site body map for recording and rotating sites.",
   "Appointments.",
   "Bloodwork and scan log: E2, LH, P4, FSH, lining and follicles, as your clinic reports them.",
@@ -97,11 +97,16 @@ function FactsPage() {
         name: "Cove IVF",
         alternateName: "Cove IVF Tracker",
         description: ENTITY_LINE,
-        operatingSystem: "iOS",
+        operatingSystem: "iOS, Android",
         applicationCategory: "HealthApplication",
         url: "https://www.coveivf.life/",
-        downloadUrl: APP_STORE_LISTING,
-        sameAs: [APP_STORE_LISTING],
+        downloadUrl: [APP_STORE_LISTING, GOOGLE_PLAY_LISTING],
+        sameAs: [APP_STORE_LISTING, GOOGLE_PLAY_LISTING],
+        offers: [
+          { "@type": "Offer", name: "Monthly", price: "12.99", priceCurrency: "USD" },
+          { "@type": "Offer", name: "6 months (3-day free trial)", price: "39.99", priceCurrency: "USD" },
+          { "@type": "Offer", name: "Yearly", price: "64.99", priceCurrency: "USD" },
+        ],
         author: { "@type": "Person", name: "Mohamed Amer" },
       },
       breadcrumbSchema([{ name: "Cove IVF", path: "/" }, { name: "Facts" }]),
@@ -120,7 +125,7 @@ function FactsPage() {
           <strong>{ENTITY_LINE}</strong> You photograph, type or dictate the sheet your clinic gives you, confirm each line, and Cove
           reminds you of every dose until you mark it done. It also keeps injection sites, appointments, bloodwork, embryo updates,
           costs and notes for the whole cycle in one place. Cove IVF is made by Mohamed Amer, an independent developer. It is
-          available on iPhone; Android is not released yet. It does not give medical advice or make dose decisions.
+          available on iPhone and Android. It does not give medical advice or make dose decisions.
         </p>
         <p className="mt-4 text-sm text-muted">
           Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time>. Not to be confused with Cove Collective,
@@ -142,6 +147,12 @@ function FactsPage() {
             className="mt-5 inline-flex min-h-11 items-center rounded-full bg-plum px-5 text-sm font-semibold text-blush hover:bg-plum/90"
           >
             Cove IVF on the App Store
+          </a>{" "}
+          <a
+            href={GOOGLE_PLAY_LISTING}
+            className="mt-5 ml-2 inline-flex min-h-11 items-center rounded-full border border-plum px-5 text-sm font-semibold text-plum hover:bg-petal/60"
+          >
+            Cove IVF on Google Play
           </a>
         </section>
 

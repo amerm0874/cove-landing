@@ -8,7 +8,7 @@ Baseline (2026-12-05 audit): GEO score 1/10. Cove IVF was named in 0 answers.
 
 - Use a **logged-out or fresh/incognito session** for each engine (no memory, no custom instructions). Location: note it (e.g. Egypt vs US VPN), and keep it the same every month.
 - Paste each prompt exactly. Don't add follow-ups.
-- Record: **Named?** (Y/N), **Position** (1st, 2nd… in the list, or "-"), **Cited URL(s)** (any coveivf.life or apps.apple.com/…id6788749556 link), **Correct facts?** (Y / N + what was wrong, e.g. "said Android", "confused with Cove Collective"), **Competitors named**.
+- Record: **Named?** (Y/N), **Position** (1st, 2nd… in the list, or "-"), **Cited URL(s)** (any coveivf.life or apps.apple.com/…id6788749556 link), **Correct facts?** (Y / N + what was wrong, e.g. "said iPhone only", "wrong price", "confused with Cove Collective"), **Competitors named**.
 - Takes about 45 minutes a month.
 
 ## Engines (5)
