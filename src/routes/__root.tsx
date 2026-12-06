@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { GOOGLE_PLAY_URL } from "@/lib/constants";
 import { LOCALE_HTML_LANG, localeDir, parseLocalePath } from "@/i18n/config";
 
 import { Analytics } from "@vercel/analytics/react";
@@ -115,6 +116,7 @@ const ORGANIZATION_SCHEMA = {
   ...(OG_IMAGE_URL ? { image: OG_IMAGE_URL } : {}),
   sameAs: [
     APP_STORE_LISTING_URL,
+    GOOGLE_PLAY_URL,
     "https://www.instagram.com/cove_appp/",
     "https://www.tiktok.com/@cove_app",
   ],
@@ -131,7 +133,7 @@ const WEBSITE_SCHEMA = {
 };
 
 /**
- * The iOS app itself. Price "0" = free download; subscriptions are sold in-app
+ * The app itself (iOS + Android). Price "0" = free download; subscriptions are sold in-app
  * and vary by country and offer, so no subscription price is published here.
  */
 const APP_SCHEMA = {
@@ -140,13 +142,14 @@ const APP_SCHEMA = {
   "@id": `${SITE_URL}/#app`,
   name: "Cove IVF",
   alternateName: "Cove IVF Tracker",
-  operatingSystem: "iOS",
+  operatingSystem: "iOS, Android",
   applicationCategory: "MedicalApplication",
   description:
-    "An IVF medication and injection tracker: photograph your clinic's protocol, confirm every dose, and get reminders for injections, the trigger shot and appointments.",
-  url: APP_STORE_LISTING_URL,
-  downloadUrl: APP_STORE_LISTING_URL,
+    "Cove IVF is a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET.",
+  url: `${SITE_URL}/`,
+  downloadUrl: [APP_STORE_LISTING_URL, GOOGLE_PLAY_URL],
   installUrl: APP_STORE_LISTING_URL,
+  sameAs: [APP_STORE_LISTING_URL, GOOGLE_PLAY_URL],
   identifier: APP_STORE_ID,
   image: LOGO_URL,
   publisher: { "@id": ORGANIZATION_ID },

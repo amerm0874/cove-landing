@@ -4,8 +4,7 @@
  * Rules for this copy (health / YMYL content):
  * - Answer first, then explain. The clinic is always the source of truth.
  * - No dose guidance, no medical advice, no outcome or success claims.
- * - Describe only what Cove actually does. Never claim Android availability
- *   or "private by default" (lock-screen detail hiding is opt-in).
+ * - Describe only what Cove actually does. Never write "private by default" (lock-screen detail hiding is opt-in).
  * - Every page cites public sources and carries a "last reviewed" date.
  */
 
@@ -79,10 +78,10 @@ export const LANDING_PAGES: LandingPage[] = [
     name: "IVF medication tracker",
     title: "IVF Medication Tracker & Injection Reminder App | Cove",
     description:
-      "Cove is an IVF medication and injection tracker for iPhone. Photograph your clinic's protocol, confirm every dose, and get reminders that stay until you mark them taken.",
+      "Cove IVF is an IVF medication and injection tracker for iPhone and Android. Photograph your clinic's protocol, confirm every dose, and get reminders that stay until you mark them taken.",
     h1: "An IVF medication tracker that follows your clinic's plan",
     answer:
-      "Cove is an iPhone app that turns your clinic's medication sheet into a daily schedule with injection reminders. You photograph the protocol, check every drug, dose and time against the sheet, and confirm. Cove then reminds you at each time, and a missed dose stays on screen until you mark it taken.",
+      "Cove IVF is a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET. You photograph the protocol, check every drug, dose and time against the sheet, and confirm. Cove then reminds you at each time, and a missed dose stays on screen until you mark it taken.",
     intro:
       "IVF medication schedules change often. A dose goes up after a scan, a new injection is added, or the trigger time arrives by phone call. A generic pill reminder isn't built for that. Cove is built only for clinic-directed fertility treatment.",
     sections: [
@@ -131,7 +130,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Is Cove free?",
         answer:
-          "Cove is free to download on the App Store and offers auto-renewing subscriptions. The purchase screen shows your local price, billing period and any trial you're eligible for before you pay.",
+          "Cove IVF is free to download on the App Store and Google Play and offers auto-renewing subscriptions. The purchase screen shows your local price, billing period and any trial you're eligible for before you pay.",
       },
     ],
     sources: [SOURCES.nhsIvfSteps, SOURCES.hfeaIvf, SOURCES.asrm],
@@ -249,7 +248,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Is there an app to track PIO injection sites?",
         answer:
-          "Cove logs each injection on a body map with the site, time and dose, so you can see where you injected last. It's an iPhone app for IVF and frozen embryo transfer cycles.",
+          "Cove logs each injection on a body map with the site, time and dose, so you can see where you injected last. It's an iPhone and Android app for IVF and frozen embryo transfer cycles.",
       },
       {
         question: "Does Cove tell me where to inject next?",
@@ -275,7 +274,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "A free printable IVF stims calendar (PDF) to log injections, times, sites and scans during stimulation, plus an app that updates when your clinic changes a dose.",
     h1: "IVF stims calendar: free printable and app",
     answer:
-      "Download our free printable stims calendar to write down each day's medications, times, injection sites and monitoring appointments. If you'd rather not redo it every time your clinic changes a dose, Cove keeps the same calendar on your iPhone and updates it from one edit.",
+      "Download our free printable stims calendar to write down each day's medications, times, injection sites and monitoring appointments. If you'd rather not redo it every time your clinic changes a dose, Cove IVF keeps the same calendar on your phone and updates it from one edit.",
     intro:
       "Stimulation usually means daily injections plus frequent scans and blood tests, and the plan can change after each one. A calendar on the fridge helps. Here is one you can print.",
     download: {
@@ -390,7 +389,7 @@ export const LANDING_PAGES: LandingPage[] = [
     name: "Egg freezing tracker",
     title: "Egg Freezing Tracker: Injections, Scans & Reminders | Cove",
     description:
-      "Cove supports egg freezing cycles: track stimulation injections, monitoring scans, the trigger shot and your egg collection day in one iPhone app.",
+      "Cove supports egg freezing cycles: track stimulation injections, monitoring scans, the trigger shot and your egg collection day in one app for iPhone and Android.",
     h1: "An egg freezing tracker for your stimulation cycle",
     answer:
       "Yes, Cove supports egg freezing cycles. You get the same tools as IVF: a medication schedule from your clinic's protocol, injection reminders, a trigger shot countdown, and your scans, results and egg collection day in one place.",
@@ -495,7 +494,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "An IVF tracker app for UK patients, on the NHS or private: log your injections, scans, trigger and egg collection, and keep your clinic's plan in one place.",
     h1: "An IVF tracker app for UK patients",
     answer:
-      "Cove is an iPhone app for organising IVF in the UK, whether your cycle is NHS-funded or private. Photograph your clinic's medication sheet, confirm it, and Cove reminds you about each injection and keeps your scans, trigger and egg collection on one calendar.",
+      "Cove IVF is an app for iPhone and Android for organising IVF in the UK, whether your cycle is NHS-funded or private. Photograph your clinic's medication sheet, confirm it, and Cove reminds you about each injection and keeps your scans, trigger and egg collection on one calendar.",
     intro:
       "UK clinics hand you a lot of paper: a drug schedule, a scan timetable, consent forms and a phone number for the nurse. Cove keeps the parts you need day to day in one place, in the words your clinic uses.",
     sections: [
@@ -518,9 +517,9 @@ export const LANDING_PAGES: LandingPage[] = [
         ],
       },
       {
-        heading: "Reminders on your iPhone",
+        heading: "Reminders on your phone",
         paragraphs: [
-          "Reminders arrive as time-sensitive notifications and follow your silent switch. Keep a separate alarm for your trigger. Medication names show on the lock screen unless you hide them in Settings → Notifications.",
+          "On iPhone, reminders arrive as time-sensitive notifications and follow your silent switch. On Android, the trigger reminder can open full screen where permitted. Either way, keep a separate alarm for your trigger. Medication names show on the lock screen unless you hide them in Settings → Notifications.",
           "If something in your plan is unclear, or a dose was missed or taken late, ring your clinic or their out-of-hours line. Their instructions come before anything you read here or see in an app.",
         ],
       },

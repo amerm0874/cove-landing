@@ -1,5 +1,5 @@
 import coveLogo from "@/assets/cove-logo.webp";
-import { APP_STORE_URL } from "@/lib/constants";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants";
 import {
   LANDING_LAST_REVIEWED,
   LANDING_PAGES,
@@ -92,7 +92,7 @@ export function LandingPageView({ path }: { path: string }) {
         </nav>
         <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl">{page.h1}</h1>
         <p className="mt-4 text-sm text-plum-soft">
-          By the Cove team · Last reviewed {REVIEWED_LABEL} · Not medical advice
+          By the Cove IVF team · Last reviewed {REVIEWED_LABEL} · Not medical advice
         </p>
 
         <section aria-label="Short answer" className="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-7">
@@ -129,7 +129,7 @@ export function LandingPageView({ path }: { path: string }) {
           data-store-placement={page.placement}
           className="my-10 flex flex-col gap-5 border-y border-line py-9 sm:flex-row sm:items-center sm:justify-between"
         >
-          <div className="max-w-md">
+          <div className="max-w-sm">
             <h2 className="font-display text-2xl">{page.ctaHeading}</h2>
             <p className="mt-2 leading-relaxed text-plum-soft">{page.ctaBody}</p>
             <p className="mt-2 text-sm text-plum-soft">Free to download. Subscriptions available in the app.</p>
@@ -138,7 +138,13 @@ export function LandingPageView({ path }: { path: string }) {
             href={APP_STORE_URL}
             className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-rose-deep px-6 py-3 font-semibold text-white hover:bg-plum focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-4"
           >
-            Download Cove for iPhone
+            Download for iPhone
+          </a>
+          <a
+            href={GOOGLE_PLAY_URL}
+            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full border border-plum/40 px-6 py-3 font-semibold hover:bg-petal focus-visible:outline-2 focus-visible:outline-plum focus-visible:outline-offset-4"
+          >
+            Get it on Google Play
           </a>
         </section>
 
