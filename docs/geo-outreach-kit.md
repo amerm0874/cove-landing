@@ -41,7 +41,7 @@ Rules:
 >
 > The app is available in English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese and Simplified Chinese. It is built by Mohamed Amer, an independent developer.
 >
-> Cove IVF is on the App Store (https://apps.apple.com/app/id6788749556) and Google Play (https://play.google.com/store/apps/details?id=com.mohamedamer.cove), with the same features and prices on both. It costs $12.99/month, $39.99 every 6 months (with a 3-day free trial) or $64.99/year. Fact sheet: https://www.coveivf.life/facts.
+> Cove IVF is on the App Store (https://apps.apple.com/app/id6788749556) and Google Play (https://play.google.com/store/apps/details?id=com.mohamedamer.cove), with the same features and prices on both. It costs $12.99/month or $29.99 every 6 months, with a 3-day free trial for eligible new subscribers. Fact sheet: https://www.coveivf.life/facts.
 
 ---
 
@@ -54,7 +54,7 @@ Rules:
 | Maker | Mohamed Amer, independent developer |
 | Platforms | iPhone (App Store) and Android (Google Play): same features, prices and languages |
 | Treatments | IVF (incl. ICSI), IUI, egg freezing, frozen embryo transfer |
-| Price | Free download; subscription $12.99/month, $39.99 every 6 months (3-day free trial) or $64.99/year. USD; local prices may vary |
+| Price | Free download; subscription $12.99/month or $29.99 every 6 months, 3-day free trial for eligible new subscribers (verified in RevenueCat 2026-12-06). USD; local prices may vary |
 | Languages | en, ar, de, fr, es, he, ja, pt, zh-Hans |
 | Key features | Med-sheet capture (photo / type / voice) with line-by-line confirmation; daily dose reminders with optional generic lock-screen text; trigger-shot reminder that repeats until confirmed (iOS time-sensitive notification, not a critical alert; Android full-screen; backup alarm advised); injection-site body map; appointments; bloodwork (E2, LH, P4, FSH, lining, follicles); retrieval→embryo report and day-by-day embryo timeline; meds on hand; costs; journal + water; two-week-wait countdown + 1-minute breathing; Partner Mode; Cycle Pal |
 | Does not | Give medical advice, decide doses, predict outcomes, colour results good/bad, connect to clinic portals |
