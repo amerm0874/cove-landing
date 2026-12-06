@@ -476,39 +476,59 @@ export const en = {
   faqPage: {
     eyebrow: "Cove IVF",
     heading: "Frequently asked questions",
-    intro: "Straight answers about what Cove tracks, what it costs, and how it's different from a general fertility app.",
+    intro: "Straight answers about what Cove IVF tracks, which treatments it supports, what it costs, and what it doesn't do.",
     items: [
       {
-        q: "What is Cove and who is it for?",
-        a: "Cove is a mobile app for people currently in an IVF (in vitro fertilization) cycle. It organizes your medication schedule, injections, appointments, and cycle history in one place. It's built specifically for IVF patients — not for general fertility awareness, ovulation tracking, or trying-to-conceive (TTC) tracking. If you're not yet in an active treatment cycle, a general fertility app will fit you better than Cove.",
+        q: "What is Cove IVF and who is it for?",
+        a: "Cove IVF is an iPhone app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET. It is for people in clinic-directed fertility treatment. It also keeps injection sites, appointments, bloodwork, embryo updates, costs and notes in one place. It is not a period, ovulation or trying-to-conceive tracker.",
+      },
+      {
+        q: "What is the best app to track IVF injections?",
+        a: "It depends on what you need to track, but if your main worry is getting every injection right and on time, Cove IVF is built for exactly that. You add your clinic's medication sheet once, confirm it line by line, and Cove reminds you of each dose until you mark it done. It has a repeating trigger-shot reminder, an injection-site body map for rotating sites, and a log of medications on hand. It's on iPhone now; Android is not released yet.",
+      },
+      {
+        q: "Is there an app that reads my IVF protocol sheet?",
+        a: "Yes. In Cove IVF you can photograph your clinic's medication or protocol sheet, type it, or say it out loud. Cove turns it into a draft schedule and shows you each line to confirm against your sheet before anything is saved. Automatic reading can make mistakes, so your clinic's sheet always stays the source of truth. The photo is not kept after processing.",
+      },
+      {
+        q: "Does Cove IVF work for egg freezing, IUI or frozen embryo transfer (FET)?",
+        a: "Yes. Cove IVF supports IVF (including ICSI), IUI, egg freezing and frozen embryo transfer. Any treatment where your clinic gives you a medication schedule, appointments and monitoring results fits. Embryo features such as the retrieval-to-embryo report and embryo timeline are there when your treatment includes them.",
       },
       {
         q: "Does it track IVF medications and injections?",
-        a: "Yes. You can photograph your clinic's protocol sheet and Cove structures it into a day-by-day medication plan, with reminders for each dose. It also tracks injection sites so you can rotate them, and includes a dedicated reminder for the trigger shot with a countdown and discreet, escalating notifications. When your clinic changes a dose, you update it once and it updates today's card, future reminders, and your history.",
+        a: "Yes. You get a daily lineup of medications with a reminder for each dose, an optional generic lock-screen text that hides medication names, an injection-site body map, and a list of medications on hand. The trigger-shot reminder repeats until you confirm it. On iPhone it is a time-sensitive notification, not a critical alert, so it does not override the silent switch; set a backup alarm for the trigger shot too. When your clinic changes a dose, you update it once and future reminders follow.",
       },
       {
-        q: "Does it work for multiple cycles?",
-        a: "Yes. Cove keeps your cycle history — medications, doses, and results — across more than one IVF cycle, so if you do a second or third cycle you can look back at what happened in a prior one instead of starting from a blank slate.",
+        q: "What else does Cove IVF track?",
+        a: "Appointments; bloodwork and scans (E2, LH, P4, FSH, lining and follicles) as your clinic reports them; a retrieval-to-embryo report and day-by-day embryo timeline; treatment costs; a journal and water intake; and a two-week-wait countdown with a 1-minute breathing exercise. Partner Mode lets you share only the phase and appointments you choose. Cycle Pal is an optional one-to-one chat with another user who speaks your language, started only when both of you accept.",
+      },
+      {
+        q: "Is Cove IVF free?",
+        a: "Cove IVF is free to download. Its features are offered through an auto-renewing subscription. The app shows your local price, billing period and any eligible trial before you subscribe, and you can cancel in your App Store settings.",
+      },
+      {
+        q: "Does Cove IVF give medical advice?",
+        a: "No. Cove IVF is an organizer, not a medical device. It does not diagnose, does not predict outcomes, and never suggests, calculates or changes a dose. It shows lab and embryo results exactly as your clinic reports them, without labelling them good or bad. Your clinic makes every medical decision.",
+      },
+      {
+        q: "Is Cove IVF on Android?",
+        a: "Not yet. Cove IVF is available now on iPhone. Android is not released; you can join the waitlist on this site to be told when it launches.",
+      },
+      {
+        q: "What languages is Cove IVF available in?",
+        a: "The app is available in English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese and Simplified Chinese.",
+      },
+      {
+        q: "How is Cove IVF different from Embie, Embraya or Berry?",
+        a: "All of these help people through fertility treatment, and features change often, so check each app's current App Store listing. What Cove IVF focuses on: reading your clinic's medication sheet from a photo, typing or voice, with line-by-line confirmation; a trigger-shot reminder that repeats until you confirm it; showing results without good/bad colouring or predictions; Partner Mode that shares only what you choose; and an app in nine languages, including Arabic and Hebrew. If you want a community forum or clinic-connected care, another app may suit you better.",
       },
       {
         q: "Is my data private?",
-        a: "Your treatment details stay private, encrypted, never sold, never shared for advertising. Cove uses a measurement tool (AppsFlyer) that collects device and campaign data to understand which ads brought you to the app. It does not receive your medications, labs, or journal. We do not show ads inside the app. You can permanently delete your account and its data from within the app at any time. Protocol-sheet photos are processed to read your schedule and are not retained after processing. See the full privacy policy for details.",
-      },
-      {
-        q: "How much does it cost?",
-        a: "Cove offers auto-renewing subscriptions. The app shows your local price, billing period, included features and any eligible trial before you subscribe. Offers vary by store and eligibility; check the purchase screen for the total charged and renewal terms.",
-      },
-      {
-        q: "Is there an Android version?",
-        a: "Yes. Cove is available now on both iPhone and Android — download it from the App Store or Google Play.",
-      },
-      {
-        q: "Is this a medical device?",
-        a: "No. Cove is an organizational tool, not a medical device. It does not diagnose, does not predict outcomes, and never suggests, adjusts, or interprets your doses. It never provides medical advice — your clinic makes every medical decision, and you should always follow your clinic's instructions over anything in the app.",
+        a: "Your treatment details are encrypted in transit and at rest, are never sold, and are never shared for advertising. There are no ads in the app. Cove uses a measurement tool (AppsFlyer) that collects device and campaign data to see which campaigns bring installs; it does not receive your medications, labs or journal. Medication-sheet photos are processed and not kept. Cycle Pal messages are not end-to-end encrypted. You can permanently delete your account and data inside the app. See the privacy policy for details.",
       },
       {
         q: "How is it different from a general fertility tracker like Flo or Premom?",
-        a: "General fertility trackers like Flo or Premom are built around predicting ovulation and fertile windows for people trying to conceive naturally — cycle-day predictions, BBT, cervical mucus, LH-strip logging. None of that applies once you're in an IVF cycle, where your schedule is set by your clinic's protocol rather than your own cycle signals. Cove is built around the opposite problem: a clinic-directed protocol with multiple medications, exact dose timing, injection sites, appointments, and monitoring results that change as your clinic adjusts your plan. If you're not in treatment, a general tracker is the right tool. If you're in an IVF cycle, Cove is built for that specific situation.",
+        a: "General fertility trackers like Flo or Premom predict ovulation and fertile windows for people trying to conceive naturally. Once you're in treatment, your clinic sets the schedule instead. Cove IVF is built for that: a clinic-directed plan with several medications, exact timing, injection sites, appointments and monitoring results that change as your clinic adjusts the plan. If you're not in treatment, a general tracker is the better tool.",
       },
     ],
   },
@@ -531,7 +551,7 @@ export const en = {
       },
       {
         q: "What platforms is Cove on?",
-        a: "Cove is available now on both iPhone and Android.",
+        a: "Cove IVF is available now on iPhone. Android is not released yet; join the waitlist on this site.",
       },
       {
         q: "How do I delete my data?",
