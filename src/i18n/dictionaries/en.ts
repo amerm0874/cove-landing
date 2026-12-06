@@ -504,7 +504,7 @@ export const en = {
       },
       {
         q: "Is Cove IVF free?",
-        a: "Cove IVF is free to download, and its features need a subscription: $12.99/month, $39.99 every 6 months, or $64.99/year (USD; local prices may vary by country). The 6-month plan includes a 3-day free trial. Prices are the same on iPhone and Android. You can cancel any time in your App Store or Google Play subscription settings.",
+        a: "Cove IVF is free to download, and its features need a subscription: $12.99/month or $29.99 every 6 months (USD; local prices may vary by country), with a 3-day free trial for eligible new subscribers. Prices are the same on iPhone and Android. You can cancel any time in your App Store or Google Play subscription settings.",
       },
       {
         q: "Does Cove IVF give medical advice?",

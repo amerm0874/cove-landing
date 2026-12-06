@@ -497,7 +497,7 @@ export const fr: Dictionary = {
       },
       {
         q: "Cove IVF est-il gratuit ?",
-        a: "Le téléchargement de Cove IVF est gratuit, et ses fonctions nécessitent un abonnement : 12,99 $ par mois, 39,99 $ tous les 6 mois ou 64,99 $ par an (les prix locaux peuvent varier selon le pays). L'abonnement de 6 mois inclut un essai gratuit de 3 jours. Les prix sont les mêmes sur iPhone et Android, et vous pouvez annuler à tout moment dans les réglages d'abonnement de l'App Store ou de Google Play.",
+        a: "Le téléchargement de Cove IVF est gratuit, et ses fonctions nécessitent un abonnement : 12,99 $ par mois ou 29,99 $ tous les 6 mois (les prix locaux peuvent varier selon le pays), avec un essai gratuit de 3 jours pour les nouvelles abonnées éligibles. Les prix sont les mêmes sur iPhone et Android, et vous pouvez annuler à tout moment dans les réglages d'abonnement de l'App Store ou de Google Play.",
       },
       {
         q: "Cove IVF donne-t-il des conseils médicaux ?",

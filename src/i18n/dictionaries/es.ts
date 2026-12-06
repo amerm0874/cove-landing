@@ -497,7 +497,7 @@ export const es: Dictionary = {
       },
       {
         q: "¿Cove IVF es gratis?",
-        a: "Descargar Cove IVF es gratis, y sus funciones requieren una suscripción: 12,99 $ al mes, 39,99 $ cada 6 meses o 64,99 $ al año (los precios locales pueden variar según el país). El plan de 6 meses incluye una prueba gratuita de 3 días. Los precios son los mismos en iPhone y Android, y puedes cancelar cuando quieras desde los ajustes de suscripciones de App Store o Google Play.",
+        a: "Descargar Cove IVF es gratis, y sus funciones requieren una suscripción: 12,99 $ al mes o 29,99 $ cada 6 meses (los precios locales pueden variar según el país), con una prueba gratuita de 3 días para nuevas suscriptoras que cumplan los requisitos. Los precios son los mismos en iPhone y Android, y puedes cancelar cuando quieras desde los ajustes de suscripciones de App Store o Google Play.",
       },
       {
         q: "¿Cove IVF da consejos médicos?",

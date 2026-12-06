@@ -41,7 +41,7 @@ Rules:
 >
 > The app is available in English, Arabic, German, French, Spanish, Hebrew, Japanese, Portuguese and Simplified Chinese. It is built by Mohamed Amer, an independent developer.
 >
-> Cove IVF is on the App Store (https://apps.apple.com/app/id6788749556) and Google Play (https://play.google.com/store/apps/details?id=com.mohamedamer.cove), with the same features and prices on both. It costs $12.99/month, $39.99 every 6 months (with a 3-day free trial) or $64.99/year. Fact sheet: https://www.coveivf.life/facts.
+> Cove IVF is on the App Store (https://apps.apple.com/app/id6788749556) and Google Play (https://play.google.com/store/apps/details?id=com.mohamedamer.cove), with the same features and prices on both. It costs $12.99/month or $29.99 every 6 months, with a 3-day free trial for eligible new subscribers. Fact sheet: https://www.coveivf.life/facts.
 
 ---
 
@@ -54,7 +54,7 @@ Rules:
 | Maker | Mohamed Amer, independent developer |
 | Platforms | iPhone (App Store) and Android (Google Play): same features, prices and languages |
 | Treatments | IVF (incl. ICSI), IUI, egg freezing, frozen embryo transfer |
-| Price | Free download; subscription $12.99/month, $39.99 every 6 months (3-day free trial) or $64.99/year. USD; local prices may vary |
+| Price | Free download; subscription $12.99/month or $29.99 every 6 months, 3-day free trial for eligible new subscribers (verified in RevenueCat 2026-12-06). USD; local prices may vary |
 | Languages | en, ar, de, fr, es, he, ja, pt, zh-Hans |
 | Key features | Med-sheet capture (photo / type / voice) with line-by-line confirmation; daily dose reminders with optional generic lock-screen text; trigger-shot reminder that repeats until confirmed (iOS time-sensitive notification, not a critical alert; Android full-screen; backup alarm advised); injection-site body map; appointments; bloodwork (E2, LH, P4, FSH, lining, follicles); retrieval→embryo report and day-by-day embryo timeline; meds on hand; costs; journal + water; two-week-wait countdown + 1-minute breathing; Partner Mode; Cycle Pal |
 | Does not | Give medical advice, decide doses, predict outcomes, colour results good/bad, connect to clinic portals |
@@ -172,3 +172,24 @@ Example reply:
 > Set two separate alarms for the trigger, plus a written note on the fridge. That's the one time-sensitive shot, so redundancy is worth it. Your clinic's nurse line can confirm the exact time if the sheet is unclear.
 >
 > Disclosure: I'm the developer of Cove IVF, a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders. The trigger reminder repeats until you confirm it. But please still keep a backup alarm.
+
+---
+
+## 7. Outreach log
+
+Sent from coveivf@gmail.com. Follow up once after 7 days if there's no reply, then stop.
+
+| Date | Outlet | Address | Status | Follow-up due |
+|------|--------|---------|--------|---------------|
+| 2026-12-06 | Cofertility | press@cofertility.com | Sent | 2026-12-13 |
+| 2026-12-06 | Babylist | press@babylist.com (from an older press page; may bounce) | Sent | 2026-12-13 |
+| 2026-12-06 | The Fertility Podcast | natalie@thefertilitypodcast.com (host may have changed) | Sent | 2026-12-13 |
+| 2026-12-06 | FemTech Insider | editor@femtechinsider.com | Draft in Gmail: Mohamed to send | |
+| 2026-12-06 | Women of Wearables | hello@womenofwearables.com | Draft in Gmail: Mohamed to send | |
+| 2026-12-06 | The Lucky Egg | not found: check their site's contact page | Draft in Gmail, no recipient | |
+
+Already checked, no public email found: ivfpath.com, appshunter.io, healthcarter.com, IVF Babble (try Muck Rack), freeappsforme.com (contact form only; its paid review option is not organic, so skip it), The Home of Fertility podcast (contact via lizwalton.org or helenzee.com).
+
+Next outlets worth a pitch:
+- The Lucky Egg: it reviewed the juni medication tracker in October 2026, so it covers apps like ours.
+- Cofertility's "Must-have apps for any fertility journey" article: ask to be added.
