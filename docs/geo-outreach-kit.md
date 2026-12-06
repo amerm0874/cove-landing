@@ -172,3 +172,24 @@ Example reply:
 > Set two separate alarms for the trigger, plus a written note on the fridge. That's the one time-sensitive shot, so redundancy is worth it. Your clinic's nurse line can confirm the exact time if the sheet is unclear.
 >
 > Disclosure: I'm the developer of Cove IVF, a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders. The trigger reminder repeats until you confirm it. But please still keep a backup alarm.
+
+---
+
+## 7. Outreach log
+
+Sent from coveivf@gmail.com. Follow up once after 7 days if there's no reply, then stop.
+
+| Date | Outlet | Address | Status | Follow-up due |
+|------|--------|---------|--------|---------------|
+| 2026-12-06 | Cofertility | press@cofertility.com | Sent | 2026-12-13 |
+| 2026-12-06 | Babylist | press@babylist.com (from an older press page; may bounce) | Sent | 2026-12-13 |
+| 2026-12-06 | The Fertility Podcast | natalie@thefertilitypodcast.com (host may have changed) | Sent | 2026-12-13 |
+| 2026-12-06 | FemTech Insider | editor@femtechinsider.com | Draft in Gmail: Mohamed to send | |
+| 2026-12-06 | Women of Wearables | hello@womenofwearables.com | Draft in Gmail: Mohamed to send | |
+| 2026-12-06 | The Lucky Egg | not found: check their site's contact page | Draft in Gmail, no recipient | |
+
+Already checked, no public email found: ivfpath.com, appshunter.io, healthcarter.com, IVF Babble (try Muck Rack), freeappsforme.com (contact form only; its paid review option is not organic, so skip it), The Home of Fertility podcast (contact via lizwalton.org or helenzee.com).
+
+Next outlets worth a pitch:
+- The Lucky Egg: it reviewed the juni medication tracker in October 2026, so it covers apps like ours.
+- Cofertility's "Must-have apps for any fertility journey" article: ask to be added.
