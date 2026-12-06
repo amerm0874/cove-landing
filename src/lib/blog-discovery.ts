@@ -108,4 +108,24 @@ export const blogDiscoveryCopy: Record<
     related: "Artículos relacionados en inglés",
     features: "Explora el calendario de medicamentos y las funciones de seguimiento de Cove",
   },
+  he: {
+    english: "המאמרים זמינים כרגע באנגלית.",
+    related: "מאמרים נוספים באנגלית",
+    features: "גלי את לוח התרופות ותכונות המעקב של Cove",
+  },
+  ja: {
+    english: "記事は現在、英語でのみご覧いただけます。",
+    related: "関連記事（英語）",
+    features: "Cove の服薬スケジュールと記録機能を見る",
+  },
+  pt: {
+    english: "Os artigos estão disponíveis em inglês no momento.",
+    related: "Artigos relacionados em inglês",
+    features: "Conheça o calendário de medicamentos e os recursos de acompanhamento do Cove",
+  },
+  "zh-Hans": {
+    english: "文章目前仅提供英文版。",
+    related: "相关文章（英文）",
+    features: "了解 Cove 的用药计划和记录功能",
+  },
 };

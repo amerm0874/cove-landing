@@ -6,8 +6,12 @@ import { ar } from "./dictionaries/ar";
 import { de } from "./dictionaries/de";
 import { fr } from "./dictionaries/fr";
 import { es } from "./dictionaries/es";
+import { he } from "./dictionaries/he";
+import { ja } from "./dictionaries/ja";
+import { pt } from "./dictionaries/pt";
+import { zhHans } from "./dictionaries/zh-Hans";
 
-const DICTIONARIES: Record<Locale, Dictionary> = { en, ar, de, fr, es };
+const DICTIONARIES: Record<Locale, Dictionary> = { en, ar, de, fr, es, he, ja, pt, "zh-Hans": zhHans };
 
 export function getDictionary(locale: Locale): Dictionary {
   return DICTIONARIES[locale] ?? DICTIONARIES[DEFAULT_LOCALE];

@@ -88,6 +88,20 @@
 }
 :lang(ar) .font-mono-tnum { font-family: "Noto Sans Arabic", var(--font-sans); }
 
+/* Hebrew, Japanese and Simplified Chinese: same idea, one family for everything. */
+:lang(he) body, :lang(he) h1, :lang(he) h2, :lang(he) h3, :lang(he) h4, :lang(he) .font-mono-tnum {
+  font-family: "Noto Sans Hebrew", var(--font-sans);
+  letter-spacing: 0;
+}
+:lang(ja) body, :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) h4, :lang(ja) .font-mono-tnum {
+  font-family: "Noto Sans JP", var(--font-sans);
+  letter-spacing: 0;
+}
+:lang(zh-Hans) body, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) h3, :lang(zh-Hans) h4, :lang(zh-Hans) .font-mono-tnum {
+  font-family: "Noto Sans SC", var(--font-sans);
+  letter-spacing: 0;
+}
+
 /* Background blobs */
 @keyframes blob-drift-a {
   0%, 100% { transform: translate(0, 0) scale(1); }

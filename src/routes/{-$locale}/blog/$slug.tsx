@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BackgroundBlobs, Footer, Header } from "@/components/site-chrome";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { getPublishedPostBySlug, getPublishedPosts, type PostDetail } from "@/lib/blog";
+import { getPublishedPostBySlug, getPublishedPosts, MIN_INDEXABLE_WORDS, type PostDetail } from "@/lib/blog";
 import { articleTool, blogDiscoveryCopy, relatedPosts } from "@/lib/blog-discovery";
 import {
   absoluteUrl,
@@ -39,15 +39,20 @@ export const Route = createFileRoute("/{-$locale}/blog/$slug")({
     const basePath = `/blog/${loaderData.slug}`;
     // Post BODIES come from the DB and are not translated, so a post has one
     // canonical English URL and no hreflang alternates — only the chrome differs.
+    const meta = pageMeta({
+      title: `${loaderData.title} — Cove IVF`,
+      description: loaderData.description,
+      path: basePath,
+      locale: DEFAULT_LOCALE,
+      type: "article",
+      image: loaderData.og_image_url ?? DEFAULT_OG_IMAGE,
+    });
+    // Thin health content stays out of the index (links still followed).
+    if (loaderData.wordCount < MIN_INDEXABLE_WORDS) {
+      meta.push({ name: "robots", content: "noindex, follow" });
+    }
     return {
-      meta: pageMeta({
-        title: `${loaderData.title} — Cove IVF`,
-        description: loaderData.description,
-        path: basePath,
-        locale: DEFAULT_LOCALE,
-        type: "article",
-        image: loaderData.og_image_url ?? DEFAULT_OG_IMAGE,
-      }),
+      meta,
       links: [canonicalLink(basePath, DEFAULT_LOCALE)],
     };
   },
@@ -72,7 +77,7 @@ function articleSchema(post: PostDetail) {
     dateModified: post.updated_at,
     ...(image ? { image: [image] } : {}),
     inLanguage: "en",
-    author: { "@type": "Organization", name: "Cove IVF", url: `${SITE_URL}/` },
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Cove IVF", url: `${SITE_URL}/` },
     publisher: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
@@ -80,7 +85,7 @@ function articleSchema(post: PostDetail) {
       logo: { "@type": "ImageObject", url: LOGO_URL, width: 636, height: 517 },
     },
     url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, lastReviewed: post.updated_at },
   };
 }
 
@@ -133,8 +138,9 @@ function BlogPost() {
             params: to ? { locale: localeParam } : undefined,
           }))}
         />
-        <p className="mt-4 font-mono-tnum text-[11px] uppercase tracking-widest text-muted">
-          {formatDate(post.published_at, locale)}
+        <p lang="en" dir="ltr" className="mt-4 font-mono-tnum text-[11px] uppercase tracking-widest text-muted">
+          By the Cove IVF team · Published {formatDate(post.published_at, locale)} · Last reviewed{" "}
+          {formatDate(post.updated_at, locale)} · Not medical advice
         </p>
         <h1 className="mt-4 font-display text-4xl font-semibold text-plum sm:text-5xl">
           {post.title}
@@ -147,6 +153,20 @@ function BlogPost() {
           className="blog-body mt-12"
           dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
         />
+        <aside lang="en" dir="ltr" className="mt-10 rounded-2xl border border-line bg-white/60 p-6">
+          <h2 className="font-display text-xl font-semibold text-plum">Your clinic comes first</h2>
+          <p className="mt-3 text-plum/80">
+            This article is general information written by the Cove IVF team. It is not medical advice and has not been
+            reviewed by a doctor. If a dose was missed, late or unclear, or something feels wrong, contact your clinic.
+            Their instructions always come first.
+          </p>
+          <p className="mt-4 text-sm font-semibold text-plum">Trusted sources for IVF information</p>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm text-plum/80">
+            <li><a className="underline underline-offset-4" href="https://www.nhs.uk/conditions/ivf/" rel="noopener">NHS: IVF</a></li>
+            <li><a className="underline underline-offset-4" href="https://www.hfea.gov.uk/treatments/explore-all-treatments/in-vitro-fertilisation-ivf/" rel="noopener">HFEA: In vitro fertilisation</a></li>
+            <li><a className="underline underline-offset-4" href="https://www.reproductivefacts.org/" rel="noopener">ReproductiveFacts.org (ASRM)</a></li>
+          </ul>
+        </aside>
         {tool && (
           <aside
             lang="en"

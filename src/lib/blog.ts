@@ -13,6 +13,10 @@ export type PostSummary = {
 
 export type PostDetail = PostSummary & {
   bodyHtml: string;
+  /** Word count of the markdown body, used for the thin-content guard. */
+  wordCount: number;
+  /** True when the body links to a recognised health authority. */
+  citesAuthority: boolean;
   og_image_url: string | null;
   updated_at: string;
 };
@@ -28,6 +32,15 @@ function renderMarkdown(markdown: string): string {
     },
   });
 }
+
+/**
+ * Health (YMYL) quality guard. Posts below this length are served with
+ * `noindex, follow` until they are expanded, so thin automated pages
+ * don't drag down how Google rates the whole site.
+ */
+export const MIN_INDEXABLE_WORDS = 300;
+
+const AUTHORITY_LINK = /(nhs\.uk|hfea\.gov\.uk|reproductivefacts\.org|asrm\.org|acog\.org|cdc\.gov|nih\.gov|ncbi\.nlm|who\.int|eshre\.eu)/i;
 
 export const getPublishedPosts = createServerFn({ method: "GET" }).handler(
   async (): Promise<PostSummary[]> => {
@@ -70,5 +83,7 @@ export const getPublishedPostBySlug = createServerFn({ method: "GET" })
       updated_at: data.updated_at,
       og_image_url: data.og_image_url,
       bodyHtml: renderMarkdown(data.body),
+      wordCount: data.body.trim().split(/\s+/).length,
+      citesAuthority: AUTHORITY_LINK.test(data.body),
     };
   });

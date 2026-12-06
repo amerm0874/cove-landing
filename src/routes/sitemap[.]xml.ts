@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { contentSupabase } from "@/lib/content-supabase";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG, localizedPath } from "@/i18n/config";
+import { ALL_LANDING_PAGES, LANDING_LAST_REVIEWED } from "@/lib/landing-pages";
+import { MIN_INDEXABLE_WORDS } from "@/lib/blog";
 
 const SITE_URL = "https://www.coveivf.life";
 
@@ -32,7 +34,7 @@ function localizedUrlEntries(basePath: string): string[] {
 async function buildSitemapXml(): Promise<string> {
   const { data: posts, error } = await contentSupabase
     .from("posts")
-    .select("slug, updated_at")
+    .select("slug, updated_at, body")
     .eq("status", "published");
 
   if (error) {
@@ -42,7 +44,9 @@ async function buildSitemapXml(): Promise<string> {
   const staticUrls = STATIC_PATHS.flatMap((path) => localizedUrlEntries(path));
 
   // Blog post bodies are not translated — English URL only.
-  const postUrls = (posts ?? []).map((post) => {
+  // Thin posts are served noindex (see blog/$slug.tsx); keep them out of the sitemap too.
+  const indexable = (posts ?? []).filter((post) => post.body.trim().split(/\s+/).length >= MIN_INDEXABLE_WORDS);
+  const postUrls = indexable.map((post) => {
     const lastmod = new Date(post.updated_at).toISOString();
     return `  <url><loc>${absolute(`/blog/${post.slug}`)}</loc><lastmod>${lastmod}</lastmod></url>`;
   });
@@ -54,6 +58,8 @@ async function buildSitemapXml(): Promise<string> {
     `  <url><loc>${absolute("/days-past-embryo-transfer-calculator")}</loc></url>`,
     `  <url><loc>${absolute("/ivf-medication-cost-calculator")}</loc></url>`,
     `  <url><loc>${absolute("/facts")}</loc><lastmod>2026-12-06</lastmod></url>`,
+    // English-only search landing pages.
+    ...ALL_LANDING_PAGES.map((page) => `  <url><loc>${absolute(page.path)}</loc><lastmod>${LANDING_LAST_REVIEWED}</lastmod></url>`),
     ...postUrls,
     "</urlset>",
   ].join("\n");

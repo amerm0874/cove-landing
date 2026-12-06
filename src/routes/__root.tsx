@@ -10,12 +10,20 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { GOOGLE_PLAY_URL } from "@/lib/constants";
 import { LOCALE_HTML_LANG, localeDir, parseLocalePath } from "@/i18n/config";
 
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import appCss from "../styles.css?url";
-import { LOGO_URL, OG_IMAGE_ALT, OG_IMAGE_URL as SITE_OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
+import {
+  APP_STORE_ID,
+  APP_STORE_LISTING_URL,
+  LOGO_URL,
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL as SITE_OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/seo";
 import coveLogo from "../assets/cove-logo.png?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { capturePostHogException, captureToolView, initPostHog } from "../lib/posthog";
@@ -107,6 +115,8 @@ const ORGANIZATION_SCHEMA = {
   },
   ...(OG_IMAGE_URL ? { image: OG_IMAGE_URL } : {}),
   sameAs: [
+    APP_STORE_LISTING_URL,
+    GOOGLE_PLAY_URL,
     "https://www.instagram.com/cove_appp/",
     "https://www.tiktok.com/@cove_app",
   ],
@@ -118,8 +128,37 @@ const WEBSITE_SCHEMA = {
   "@id": `${SITE_URL}/#website`,
   name: "Cove IVF",
   url: `${SITE_URL}/`,
-  inLanguage: ["en", "ar", "de", "fr", "es"],
+  inLanguage: ["en", "ar", "de", "fr", "es", "he", "ja", "pt-BR", "zh-Hans"],
   publisher: { "@id": ORGANIZATION_ID },
+};
+
+/**
+ * The app itself (iOS + Android). Price "0" = free download; subscriptions are sold in-app
+ * and vary by country and offer, so no subscription price is published here.
+ */
+const APP_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": `${SITE_URL}/#app`,
+  name: "Cove IVF",
+  alternateName: "Cove IVF Tracker",
+  operatingSystem: "iOS, Android",
+  applicationCategory: "MedicalApplication",
+  description:
+    "Cove IVF is a mobile app that turns your clinic's medication sheet into confirmed dose and trigger-shot reminders for IVF, IUI, egg freezing and FET.",
+  url: `${SITE_URL}/`,
+  downloadUrl: [APP_STORE_LISTING_URL, GOOGLE_PLAY_URL],
+  installUrl: APP_STORE_LISTING_URL,
+  sameAs: [APP_STORE_LISTING_URL, GOOGLE_PLAY_URL],
+  identifier: APP_STORE_ID,
+  image: LOGO_URL,
+  publisher: { "@id": ORGANIZATION_ID },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    description: "Free download. Auto-renewing subscriptions are offered in the app.",
+  },
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -167,7 +206,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Nunito+Sans:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap",
       },
     ],
   }),
@@ -215,6 +254,10 @@ function RootComponent() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_SCHEMA) }}
       />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
