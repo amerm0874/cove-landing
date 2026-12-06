@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { contentSupabase } from "@/lib/content-supabase";
 import { DEFAULT_LOCALE, LOCALES, LOCALE_HTML_LANG, localizedPath } from "@/i18n/config";
+import { LANDING_LAST_REVIEWED, LANDING_PAGES } from "@/lib/landing-pages";
 
 const SITE_URL = "https://www.coveivf.life";
 
@@ -53,6 +54,8 @@ async function buildSitemapXml(): Promise<string> {
     ...staticUrls,
     `  <url><loc>${absolute("/days-past-embryo-transfer-calculator")}</loc></url>`,
     `  <url><loc>${absolute("/ivf-medication-cost-calculator")}</loc></url>`,
+    // English-only search landing pages.
+    ...LANDING_PAGES.map((page) => `  <url><loc>${absolute(page.path)}</loc><lastmod>${LANDING_LAST_REVIEWED}</lastmod></url>`),
     ...postUrls,
     "</urlset>",
   ].join("\n");

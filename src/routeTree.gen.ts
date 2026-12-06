@@ -10,8 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DaysPastEmbryoTransferCalculatorRouteImport } from './routes/days-past-embryo-transfer-calculator'
+import { Route as EggFreezingTrackerRouteImport } from './routes/egg-freezing-tracker'
+import { Route as FrozenEmbryoTransferRouteImport } from './routes/frozen-embryo-transfer'
 import { Route as IvfMedicationCostCalculatorRouteImport } from './routes/ivf-medication-cost-calculator'
+import { Route as IvfMedicationTrackerRouteImport } from './routes/ivf-medication-tracker'
+import { Route as IvfStimsCalendarRouteImport } from './routes/ivf-stims-calendar'
+import { Route as PioInjectionSiteTrackerRouteImport } from './routes/pio-injection-site-tracker'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TriggerShotReminderRouteImport } from './routes/trigger-shot-reminder'
+import { Route as TwoWeekWaitRouteImport } from './routes/two-week-wait'
+import { Route as UkRouteImport } from './routes/uk'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125AffiliateRouteImport } from './routes/{-$locale}/affiliate'
@@ -30,15 +38,55 @@ const DaysPastEmbryoTransferCalculatorRoute =
     path: '/days-past-embryo-transfer-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EggFreezingTrackerRoute = EggFreezingTrackerRouteImport.update({
+  id: '/egg-freezing-tracker',
+  path: '/egg-freezing-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrozenEmbryoTransferRoute = FrozenEmbryoTransferRouteImport.update({
+  id: '/frozen-embryo-transfer',
+  path: '/frozen-embryo-transfer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IvfMedicationCostCalculatorRoute =
   IvfMedicationCostCalculatorRouteImport.update({
     id: '/ivf-medication-cost-calculator',
     path: '/ivf-medication-cost-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const IvfMedicationTrackerRoute = IvfMedicationTrackerRouteImport.update({
+  id: '/ivf-medication-tracker',
+  path: '/ivf-medication-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IvfStimsCalendarRoute = IvfStimsCalendarRouteImport.update({
+  id: '/ivf-stims-calendar',
+  path: '/ivf-stims-calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PioInjectionSiteTrackerRoute = PioInjectionSiteTrackerRouteImport.update({
+  id: '/pio-injection-site-tracker',
+  path: '/pio-injection-site-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TriggerShotReminderRoute = TriggerShotReminderRouteImport.update({
+  id: '/trigger-shot-reminder',
+  path: '/trigger-shot-reminder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TwoWeekWaitRoute = TwoWeekWaitRouteImport.update({
+  id: '/two-week-wait',
+  path: '/two-week-wait',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkRoute = UkRouteImport.update({
+  id: '/uk',
+  path: '/uk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LocaleChar125RouteRoute =
@@ -110,8 +158,16 @@ const Char123LocaleChar125BlogSlugRoute =
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
+  '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
+  '/ivf-stims-calendar': typeof IvfStimsCalendarRoute
+  '/pio-injection-site-tracker': typeof PioInjectionSiteTrackerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/trigger-shot-reminder': typeof TriggerShotReminderRoute
+  '/two-week-wait': typeof TwoWeekWaitRoute
+  '/uk': typeof UkRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
   '/{-$locale}/delete-account': typeof Char123LocaleChar125DeleteAccountRoute
   '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
@@ -125,8 +181,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
+  '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
+  '/ivf-stims-calendar': typeof IvfStimsCalendarRoute
+  '/pio-injection-site-tracker': typeof PioInjectionSiteTrackerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/trigger-shot-reminder': typeof TriggerShotReminderRoute
+  '/two-week-wait': typeof TwoWeekWaitRoute
+  '/uk': typeof UkRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
   '/{-$locale}/delete-account': typeof Char123LocaleChar125DeleteAccountRoute
   '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
@@ -142,8 +206,16 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
+  '/frozen-embryo-transfer': typeof FrozenEmbryoTransferRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
+  '/ivf-medication-tracker': typeof IvfMedicationTrackerRoute
+  '/ivf-stims-calendar': typeof IvfStimsCalendarRoute
+  '/pio-injection-site-tracker': typeof PioInjectionSiteTrackerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/trigger-shot-reminder': typeof TriggerShotReminderRoute
+  '/two-week-wait': typeof TwoWeekWaitRoute
+  '/uk': typeof UkRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
   '/{-$locale}/delete-account': typeof Char123LocaleChar125DeleteAccountRoute
   '/{-$locale}/faq': typeof Char123LocaleChar125FaqRoute
@@ -160,8 +232,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
+    | '/egg-freezing-tracker'
+    | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
+    | '/ivf-medication-tracker'
+    | '/ivf-stims-calendar'
+    | '/pio-injection-site-tracker'
     | '/sitemap.xml'
+    | '/trigger-shot-reminder'
+    | '/two-week-wait'
+    | '/uk'
     | '/{-$locale}/affiliate'
     | '/{-$locale}/delete-account'
     | '/{-$locale}/faq'
@@ -175,8 +255,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/days-past-embryo-transfer-calculator'
+    | '/egg-freezing-tracker'
+    | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
+    | '/ivf-medication-tracker'
+    | '/ivf-stims-calendar'
+    | '/pio-injection-site-tracker'
     | '/sitemap.xml'
+    | '/trigger-shot-reminder'
+    | '/two-week-wait'
+    | '/uk'
     | '/{-$locale}/affiliate'
     | '/{-$locale}/delete-account'
     | '/{-$locale}/faq'
@@ -191,8 +279,16 @@ export interface FileRouteTypes {
     | '__root__'
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
+    | '/egg-freezing-tracker'
+    | '/frozen-embryo-transfer'
     | '/ivf-medication-cost-calculator'
+    | '/ivf-medication-tracker'
+    | '/ivf-stims-calendar'
+    | '/pio-injection-site-tracker'
     | '/sitemap.xml'
+    | '/trigger-shot-reminder'
+    | '/two-week-wait'
+    | '/uk'
     | '/{-$locale}/affiliate'
     | '/{-$locale}/delete-account'
     | '/{-$locale}/faq'
@@ -208,8 +304,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
   DaysPastEmbryoTransferCalculatorRoute: typeof DaysPastEmbryoTransferCalculatorRoute
+  EggFreezingTrackerRoute: typeof EggFreezingTrackerRoute
+  FrozenEmbryoTransferRoute: typeof FrozenEmbryoTransferRoute
   IvfMedicationCostCalculatorRoute: typeof IvfMedicationCostCalculatorRoute
+  IvfMedicationTrackerRoute: typeof IvfMedicationTrackerRoute
+  IvfStimsCalendarRoute: typeof IvfStimsCalendarRoute
+  PioInjectionSiteTrackerRoute: typeof PioInjectionSiteTrackerRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TriggerShotReminderRoute: typeof TriggerShotReminderRoute
+  TwoWeekWaitRoute: typeof TwoWeekWaitRoute
+  UkRoute: typeof UkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -221,6 +325,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DaysPastEmbryoTransferCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/egg-freezing-tracker': {
+      id: '/egg-freezing-tracker'
+      path: '/egg-freezing-tracker'
+      fullPath: '/egg-freezing-tracker'
+      preLoaderRoute: typeof EggFreezingTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frozen-embryo-transfer': {
+      id: '/frozen-embryo-transfer'
+      path: '/frozen-embryo-transfer'
+      fullPath: '/frozen-embryo-transfer'
+      preLoaderRoute: typeof FrozenEmbryoTransferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ivf-medication-cost-calculator': {
       id: '/ivf-medication-cost-calculator'
       path: '/ivf-medication-cost-calculator'
@@ -228,11 +346,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IvfMedicationCostCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ivf-medication-tracker': {
+      id: '/ivf-medication-tracker'
+      path: '/ivf-medication-tracker'
+      fullPath: '/ivf-medication-tracker'
+      preLoaderRoute: typeof IvfMedicationTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ivf-stims-calendar': {
+      id: '/ivf-stims-calendar'
+      path: '/ivf-stims-calendar'
+      fullPath: '/ivf-stims-calendar'
+      preLoaderRoute: typeof IvfStimsCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pio-injection-site-tracker': {
+      id: '/pio-injection-site-tracker'
+      path: '/pio-injection-site-tracker'
+      fullPath: '/pio-injection-site-tracker'
+      preLoaderRoute: typeof PioInjectionSiteTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trigger-shot-reminder': {
+      id: '/trigger-shot-reminder'
+      path: '/trigger-shot-reminder'
+      fullPath: '/trigger-shot-reminder'
+      preLoaderRoute: typeof TriggerShotReminderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/two-week-wait': {
+      id: '/two-week-wait'
+      path: '/two-week-wait'
+      fullPath: '/two-week-wait'
+      preLoaderRoute: typeof TwoWeekWaitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk': {
+      id: '/uk'
+      path: '/uk'
+      fullPath: '/uk'
+      preLoaderRoute: typeof UkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$locale}': {
@@ -351,8 +511,16 @@ const Char123LocaleChar125RouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
   DaysPastEmbryoTransferCalculatorRoute: DaysPastEmbryoTransferCalculatorRoute,
+  EggFreezingTrackerRoute: EggFreezingTrackerRoute,
+  FrozenEmbryoTransferRoute: FrozenEmbryoTransferRoute,
   IvfMedicationCostCalculatorRoute: IvfMedicationCostCalculatorRoute,
+  IvfMedicationTrackerRoute: IvfMedicationTrackerRoute,
+  IvfStimsCalendarRoute: IvfStimsCalendarRoute,
+  PioInjectionSiteTrackerRoute: PioInjectionSiteTrackerRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TriggerShotReminderRoute: TriggerShotReminderRoute,
+  TwoWeekWaitRoute: TwoWeekWaitRoute,
+  UkRoute: UkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

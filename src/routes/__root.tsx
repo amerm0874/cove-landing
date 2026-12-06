@@ -15,7 +15,14 @@ import { LOCALE_HTML_LANG, localeDir, parseLocalePath } from "@/i18n/config";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import appCss from "../styles.css?url";
-import { LOGO_URL, OG_IMAGE_ALT, OG_IMAGE_URL as SITE_OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
+import {
+  APP_STORE_ID,
+  APP_STORE_LISTING_URL,
+  LOGO_URL,
+  OG_IMAGE_ALT,
+  OG_IMAGE_URL as SITE_OG_IMAGE_URL,
+  SITE_URL,
+} from "@/lib/seo";
 import coveLogo from "../assets/cove-logo.png?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { capturePostHogException, captureToolView, initPostHog } from "../lib/posthog";
@@ -107,6 +114,7 @@ const ORGANIZATION_SCHEMA = {
   },
   ...(OG_IMAGE_URL ? { image: OG_IMAGE_URL } : {}),
   sameAs: [
+    APP_STORE_LISTING_URL,
     "https://www.instagram.com/cove_appp/",
     "https://www.tiktok.com/@cove_app",
   ],
@@ -120,6 +128,34 @@ const WEBSITE_SCHEMA = {
   url: `${SITE_URL}/`,
   inLanguage: ["en", "ar", "de", "fr", "es"],
   publisher: { "@id": ORGANIZATION_ID },
+};
+
+/**
+ * The iOS app itself. Price "0" = free download; subscriptions are sold in-app
+ * and vary by country and offer, so no subscription price is published here.
+ */
+const APP_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": `${SITE_URL}/#app`,
+  name: "Cove IVF",
+  alternateName: "Cove IVF Tracker",
+  operatingSystem: "iOS",
+  applicationCategory: "MedicalApplication",
+  description:
+    "An IVF medication and injection tracker: photograph your clinic's protocol, confirm every dose, and get reminders for injections, the trigger shot and appointments.",
+  url: APP_STORE_LISTING_URL,
+  downloadUrl: APP_STORE_LISTING_URL,
+  installUrl: APP_STORE_LISTING_URL,
+  identifier: APP_STORE_ID,
+  image: LOGO_URL,
+  publisher: { "@id": ORGANIZATION_ID },
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+    description: "Free download. Auto-renewing subscriptions are offered in the app.",
+  },
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -215,6 +251,10 @@ function RootComponent() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_SCHEMA) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_SCHEMA) }}
       />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />

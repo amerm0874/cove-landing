@@ -115,8 +115,8 @@ export const en = {
   home: {
     hero: {
       eyebrow: "IVF Tracker · iPhone & Android",
-      heading: "The calm IVF tracker for your whole cycle.",
-      body: "Keep your medication schedule, appointments and cycle notes together. Photograph your clinic sheet, review the draft, and confirm the details before saving.",
+      heading: "The calm IVF medication & injection tracker.",
+      body: "For your whole cycle: keep your medication schedule, injection reminders, appointments and cycle notes together. Photograph your clinic sheet, review the draft, and confirm the details before saving.",
       badge: "iPhone & Android · designed for IVF cycles",
       todayAlt:
         "Cove IVF tracker Today screen showing an evening medication lineup, progress ring, and next dose",
