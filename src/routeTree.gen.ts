@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DaysPastEmbryoTransferCalculatorRouteImport } from './routes/days-past-embryo-transfer-calculator'
+import { Route as FactsRouteImport } from './routes/facts'
 import { Route as IvfMedicationCostCalculatorRouteImport } from './routes/ivf-medication-cost-calculator'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
@@ -30,6 +31,11 @@ const DaysPastEmbryoTransferCalculatorRoute =
     path: '/days-past-embryo-transfer-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const FactsRoute = FactsRouteImport.update({
+  id: '/facts',
+  path: '/facts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IvfMedicationCostCalculatorRoute =
   IvfMedicationCostCalculatorRouteImport.update({
     id: '/ivf-medication-cost-calculator',
@@ -110,6 +116,7 @@ const Char123LocaleChar125BlogSlugRoute =
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/facts': typeof FactsRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/facts': typeof FactsRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
+  '/facts': typeof FactsRoute
   '/ivf-medication-cost-calculator': typeof IvfMedicationCostCalculatorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$locale}/affiliate': typeof Char123LocaleChar125AffiliateRoute
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
+    | '/facts'
     | '/ivf-medication-cost-calculator'
     | '/sitemap.xml'
     | '/{-$locale}/affiliate'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/days-past-embryo-transfer-calculator'
+    | '/facts'
     | '/ivf-medication-cost-calculator'
     | '/sitemap.xml'
     | '/{-$locale}/affiliate'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/{-$locale}'
     | '/days-past-embryo-transfer-calculator'
+    | '/facts'
     | '/ivf-medication-cost-calculator'
     | '/sitemap.xml'
     | '/{-$locale}/affiliate'
@@ -208,6 +220,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
   DaysPastEmbryoTransferCalculatorRoute: typeof DaysPastEmbryoTransferCalculatorRoute
+  FactsRoute: typeof FactsRoute
   IvfMedicationCostCalculatorRoute: typeof IvfMedicationCostCalculatorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
@@ -219,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/days-past-embryo-transfer-calculator'
       fullPath: '/days-past-embryo-transfer-calculator'
       preLoaderRoute: typeof DaysPastEmbryoTransferCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facts': {
+      id: '/facts'
+      path: '/facts'
+      fullPath: '/facts'
+      preLoaderRoute: typeof FactsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ivf-medication-cost-calculator': {
@@ -351,6 +371,7 @@ const Char123LocaleChar125RouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
   DaysPastEmbryoTransferCalculatorRoute: DaysPastEmbryoTransferCalculatorRoute,
+  FactsRoute: FactsRoute,
   IvfMedicationCostCalculatorRoute: IvfMedicationCostCalculatorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }

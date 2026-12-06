@@ -153,6 +153,7 @@ export function Footer() {
             <nav className="flex flex-col gap-2 text-sm">
               <a href="/days-past-embryo-transfer-calculator" className="text-plum hover:text-rose" hrefLang="en">Days past transfer calculator (English)</a>
               <a href="/ivf-medication-cost-calculator" className="text-plum hover:text-rose" hrefLang="en">Medication quote calculator (English)</a>
+              <a href="/facts" className="text-plum hover:text-rose" hrefLang="en">Cove IVF facts (English)</a>
               <Link to="/{-$locale}/features" params={localeParams} className="text-plum hover:text-rose">{t.nav.features}</Link>
               <Link to="/{-$locale}/blog" params={localeParams} className="text-plum hover:text-rose">{t.nav.blog}</Link>
               <Link to="/{-$locale}/faq" params={localeParams} className="text-plum hover:text-rose">{t.nav.faq}</Link>
