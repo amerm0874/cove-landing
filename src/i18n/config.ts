@@ -7,13 +7,13 @@
  * optional `{-$locale}` route segment (see src/routes/{-$locale}/route.tsx).
  */
 
-export const LOCALES = ["en", "ar", "de", "fr", "es"] as const;
+export const LOCALES = ["en", "ar", "de", "fr", "es", "he", "ja", "pt", "zh-Hans"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
 /** Locales that render right-to-left. */
-export const RTL_LOCALES: readonly Locale[] = ["ar"];
+export const RTL_LOCALES: readonly Locale[] = ["ar", "he"];
 
 /** Human-readable, in the language itself — used by the language switcher. */
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -22,6 +22,10 @@ export const LOCALE_LABELS: Record<Locale, string> = {
   de: "Deutsch",
   fr: "Français",
   es: "Español",
+  he: "עברית",
+  ja: "日本語",
+  pt: "Português",
+  "zh-Hans": "简体中文",
 };
 
 /** BCP-47 tags for <html lang> / hreflang / og:locale. */
@@ -31,6 +35,10 @@ export const LOCALE_HTML_LANG: Record<Locale, string> = {
   de: "de",
   fr: "fr",
   es: "es",
+  he: "he",
+  ja: "ja",
+  pt: "pt-BR",
+  "zh-Hans": "zh-Hans",
 };
 
 export const OG_LOCALE: Record<Locale, string> = {
@@ -39,6 +47,10 @@ export const OG_LOCALE: Record<Locale, string> = {
   de: "de_DE",
   fr: "fr_FR",
   es: "es_ES",
+  he: "he_IL",
+  ja: "ja_JP",
+  pt: "pt_BR",
+  "zh-Hans": "zh_CN",
 };
 
 export function isLocale(value: unknown): value is Locale {
