@@ -2,7 +2,8 @@ import coveLogo from "@/assets/cove-logo.webp";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "@/lib/constants";
 import {
   LANDING_LAST_REVIEWED,
-  LANDING_PAGES,
+  ALL_LANDING_PAGES,
+  COMPARISON_PAGES,
   MISSED_INJECTION_POST,
   landingPage,
   type LandingPage,
@@ -65,7 +66,11 @@ const linkClass = "inline-flex min-h-11 items-center underline underline-offset-
 
 export function LandingPageView({ path }: { path: string }) {
   const page = landingPage(path);
-  const related = LANDING_PAGES.filter((p) => p.path !== path);
+  // Comparison pages link to each other; feature pages link to features + the best-apps list.
+  const isComparison = COMPARISON_PAGES.some((p) => p.path === path);
+  const related = ALL_LANDING_PAGES.filter(
+    (p) => p.path !== path && (isComparison || !COMPARISON_PAGES.includes(p) || p.path === "/best-ivf-apps"),
+  );
 
   return (
     <div lang={page.lang ?? "en"} className="min-h-screen bg-blush text-plum selection:bg-petal">
@@ -95,11 +100,45 @@ export function LandingPageView({ path }: { path: string }) {
           By the Cove IVF team · Last reviewed {REVIEWED_LABEL} · Not medical advice
         </p>
 
+        {page.disclosure && (
+          <p className="mt-6 rounded-xl border border-line bg-petal/60 p-4 text-sm leading-relaxed">
+            <strong>Disclosure:</strong> {page.disclosure}
+          </p>
+        )}
+
         <section aria-label="Short answer" className="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-7">
           <p className="text-lg leading-relaxed">{page.answer}</p>
         </section>
 
         <p className="mt-8 text-lg leading-relaxed text-plum-soft">{page.intro}</p>
+
+        {page.table && (
+          <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-white">
+            <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
+              <caption className="sr-only">{page.table.caption}</caption>
+              <thead>
+                <tr>
+                  {page.table.headers.map((h) => (
+                    <th key={h} scope="col" className="border-b border-line bg-petal/60 p-2 font-semibold break-words sm:p-3">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {page.table.rows.map((row) => (
+                  <tr key={row[0]} className="align-top">
+                    {row.map((cell, i) =>
+                      i === 0 ? (
+                        <th key={i} scope="row" className="border-b border-line p-2 font-semibold break-words sm:p-3">{cell}</th>
+                      ) : (
+                        <td key={i} className="border-b border-line p-2 leading-relaxed break-words sm:p-3">{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
         {page.sections.map((section) => (
           <section key={section.heading} className="mt-10">

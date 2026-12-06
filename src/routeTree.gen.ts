@@ -9,6 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as BestIvfAppsRouteImport } from './routes/best-ivf-apps'
+import { Route as CoveIvfVsBerryRouteImport } from './routes/cove-ivf-vs-berry'
+import { Route as CoveIvfVsEmbieRouteImport } from './routes/cove-ivf-vs-embie'
+import { Route as CoveIvfVsEmbrayaRouteImport } from './routes/cove-ivf-vs-embraya'
 import { Route as DaysPastEmbryoTransferCalculatorRouteImport } from './routes/days-past-embryo-transfer-calculator'
 import { Route as EggFreezingTrackerRouteImport } from './routes/egg-freezing-tracker'
 import { Route as FactsRouteImport } from './routes/facts'
@@ -33,6 +37,26 @@ import { Route as Char123LocaleChar125TermsRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125BlogIndexRouteImport } from './routes/{-$locale}/blog/index'
 import { Route as Char123LocaleChar125BlogSlugRouteImport } from './routes/{-$locale}/blog/$slug'
 
+const BestIvfAppsRoute = BestIvfAppsRouteImport.update({
+  id: '/best-ivf-apps',
+  path: '/best-ivf-apps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoveIvfVsBerryRoute = CoveIvfVsBerryRouteImport.update({
+  id: '/cove-ivf-vs-berry',
+  path: '/cove-ivf-vs-berry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoveIvfVsEmbieRoute = CoveIvfVsEmbieRouteImport.update({
+  id: '/cove-ivf-vs-embie',
+  path: '/cove-ivf-vs-embie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoveIvfVsEmbrayaRoute = CoveIvfVsEmbrayaRouteImport.update({
+  id: '/cove-ivf-vs-embraya',
+  path: '/cove-ivf-vs-embraya',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DaysPastEmbryoTransferCalculatorRoute =
   DaysPastEmbryoTransferCalculatorRouteImport.update({
     id: '/days-past-embryo-transfer-calculator',
@@ -163,6 +187,10 @@ const Char123LocaleChar125BlogSlugRoute =
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/best-ivf-apps': typeof BestIvfAppsRoute
+  '/cove-ivf-vs-berry': typeof CoveIvfVsBerryRoute
+  '/cove-ivf-vs-embie': typeof CoveIvfVsEmbieRoute
+  '/cove-ivf-vs-embraya': typeof CoveIvfVsEmbrayaRoute
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
   '/facts': typeof FactsRoute
@@ -187,6 +215,10 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
 }
 export interface FileRoutesByTo {
+  '/best-ivf-apps': typeof BestIvfAppsRoute
+  '/cove-ivf-vs-berry': typeof CoveIvfVsBerryRoute
+  '/cove-ivf-vs-embie': typeof CoveIvfVsEmbieRoute
+  '/cove-ivf-vs-embraya': typeof CoveIvfVsEmbrayaRoute
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
   '/facts': typeof FactsRoute
@@ -213,6 +245,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
+  '/best-ivf-apps': typeof BestIvfAppsRoute
+  '/cove-ivf-vs-berry': typeof CoveIvfVsBerryRoute
+  '/cove-ivf-vs-embie': typeof CoveIvfVsEmbieRoute
+  '/cove-ivf-vs-embraya': typeof CoveIvfVsEmbrayaRoute
   '/days-past-embryo-transfer-calculator': typeof DaysPastEmbryoTransferCalculatorRoute
   '/egg-freezing-tracker': typeof EggFreezingTrackerRoute
   '/facts': typeof FactsRoute
@@ -240,6 +276,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/{-$locale}'
+    | '/best-ivf-apps'
+    | '/cove-ivf-vs-berry'
+    | '/cove-ivf-vs-embie'
+    | '/cove-ivf-vs-embraya'
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
     | '/facts'
@@ -264,6 +304,10 @@ export interface FileRouteTypes {
     | '/{-$locale}/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/best-ivf-apps'
+    | '/cove-ivf-vs-berry'
+    | '/cove-ivf-vs-embie'
+    | '/cove-ivf-vs-embraya'
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
     | '/facts'
@@ -289,6 +333,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/{-$locale}'
+    | '/best-ivf-apps'
+    | '/cove-ivf-vs-berry'
+    | '/cove-ivf-vs-embie'
+    | '/cove-ivf-vs-embraya'
     | '/days-past-embryo-transfer-calculator'
     | '/egg-freezing-tracker'
     | '/facts'
@@ -315,6 +363,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
+  BestIvfAppsRoute: typeof BestIvfAppsRoute
+  CoveIvfVsBerryRoute: typeof CoveIvfVsBerryRoute
+  CoveIvfVsEmbieRoute: typeof CoveIvfVsEmbieRoute
+  CoveIvfVsEmbrayaRoute: typeof CoveIvfVsEmbrayaRoute
   DaysPastEmbryoTransferCalculatorRoute: typeof DaysPastEmbryoTransferCalculatorRoute
   EggFreezingTrackerRoute: typeof EggFreezingTrackerRoute
   FactsRoute: typeof FactsRoute
@@ -331,6 +383,34 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/best-ivf-apps': {
+      id: '/best-ivf-apps'
+      path: '/best-ivf-apps'
+      fullPath: '/best-ivf-apps'
+      preLoaderRoute: typeof BestIvfAppsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cove-ivf-vs-berry': {
+      id: '/cove-ivf-vs-berry'
+      path: '/cove-ivf-vs-berry'
+      fullPath: '/cove-ivf-vs-berry'
+      preLoaderRoute: typeof CoveIvfVsBerryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cove-ivf-vs-embie': {
+      id: '/cove-ivf-vs-embie'
+      path: '/cove-ivf-vs-embie'
+      fullPath: '/cove-ivf-vs-embie'
+      preLoaderRoute: typeof CoveIvfVsEmbieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cove-ivf-vs-embraya': {
+      id: '/cove-ivf-vs-embraya'
+      path: '/cove-ivf-vs-embraya'
+      fullPath: '/cove-ivf-vs-embraya'
+      preLoaderRoute: typeof CoveIvfVsEmbrayaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/days-past-embryo-transfer-calculator': {
       id: '/days-past-embryo-transfer-calculator'
       path: '/days-past-embryo-transfer-calculator'
@@ -530,6 +610,10 @@ const Char123LocaleChar125RouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
+  BestIvfAppsRoute: BestIvfAppsRoute,
+  CoveIvfVsBerryRoute: CoveIvfVsBerryRoute,
+  CoveIvfVsEmbieRoute: CoveIvfVsEmbieRoute,
+  CoveIvfVsEmbrayaRoute: CoveIvfVsEmbrayaRoute,
   DaysPastEmbryoTransferCalculatorRoute: DaysPastEmbryoTransferCalculatorRoute,
   EggFreezingTrackerRoute: EggFreezingTrackerRoute,
   FactsRoute: FactsRoute,

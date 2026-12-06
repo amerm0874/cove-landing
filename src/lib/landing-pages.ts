@@ -41,6 +41,10 @@ export type LandingPage = {
   download?: { label: string; href: string; note: string };
   /** "en-GB" for the UK page; everything else "en". */
   lang?: "en" | "en-GB";
+  /** Side-by-side table for comparison pages. */
+  table?: { caption: string; headers: string[]; rows: string[][] };
+  /** Shown at the top of comparison pages: we make Cove IVF. */
+  disclosure?: string;
 };
 
 const SOURCES = {
@@ -548,8 +552,267 @@ export const LANDING_PAGES: LandingPage[] = [
   },
 ];
 
+
+const DISCLOSURE =
+  "We make Cove IVF, so read this with that in mind. Competitor details come from each app's own App Store or Google Play listing and website as of December 2026. Apps change often, so check each current listing before you choose.";
+
+const COVE_FACTS = {
+  capture: "Photograph, type or dictate your clinic's medication sheet; confirm every line before anything is scheduled",
+  trigger: "Countdown plus a reminder that repeats until you confirm it",
+  tone: "No good/bad colouring of results and no outcome predictions",
+  partner: "Partner Mode: share selected appointments and support requests with one person",
+  platforms: "iPhone and Android, 9 app languages",
+  price: "Free download; subscriptions from $12.99/month or $29.99 every 6 months (US)",
+};
+
+const COMPARISON_SOURCES = {
+  embie: { label: "Embie on the App Store", url: "https://apps.apple.com/app/id1534576863" },
+  embraya: { label: "Embraya on the App Store", url: "https://apps.apple.com/app/id6753602848" },
+  berry: { label: "Berry Fertility Tracker on the App Store", url: "https://apps.apple.com/app/id6444190877" },
+  berryLaunch: {
+    label: "Business Wire: Berry Fertility relaunches its app (June 2025)",
+    url: "https://www.businesswire.com/news/home/20250605822355/en/Berry-Fertility-Launches-Revamped-App-Amid-39-Jump-in-Egg-Freezing-Year-on-Year",
+  },
+  alife: { label: "Alife Health on the App Store", url: "https://apps.apple.com/app/id6446295104" },
+  naula: { label: "Naula on the App Store", url: "https://apps.apple.com/app/id1120925898" },
+  coveIos: { label: "Cove IVF on the App Store", url: "https://apps.apple.com/app/id6788749556" },
+  covePlay: { label: "Cove IVF on Google Play", url: "https://play.google.com/store/apps/details?id=com.mohamedamer.cove" },
+} satisfies Record<string, LandingSource>;
+
+const NOT_LISTED = "Not described on its listing; check the app";
+
+function versusPage(opts: {
+  slug: string;
+  rival: string;
+  rivalSource: LandingSource;
+  extraSources?: LandingSource[];
+  rivalSummary: string;
+  rivalStrengths: string[];
+  rivalColumn: { capture: string; trigger: string; tone: string; partner: string; platforms: string; price: string };
+  chooseRival: string;
+  placement: string;
+}): LandingPage {
+  const { rival } = opts;
+  return {
+    path: `/cove-ivf-vs-${opts.slug}`,
+    name: `Cove IVF vs ${rival}`,
+    title: `Cove IVF vs ${rival}: IVF Tracker Apps Compared (2026)`,
+    description: `An honest comparison of Cove IVF and ${rival} for tracking IVF medications, injections and appointments: features, platforms and pricing, side by side.`,
+    h1: `Cove IVF vs ${rival}`,
+    disclosure: DISCLOSURE,
+    answer: `Both help you organise fertility treatment. Cove IVF is built around getting your clinic's medication sheet into confirmed reminders: you photograph, type or dictate the protocol, confirm each line, and the trigger shot reminder repeats until you confirm it. ${opts.rivalSummary} Pick the one whose main strength matches what's hardest for you right now.`,
+    intro: `People in treatment often try two or three apps before settling on one. Here is what each app says it does, side by side, with no outcome claims for either.`,
+    table: {
+      caption: `Cove IVF and ${rival} compared`,
+      headers: ["", "Cove IVF", rival],
+      rows: [
+        ["Getting your protocol in", COVE_FACTS.capture, opts.rivalColumn.capture],
+        ["Trigger shot", COVE_FACTS.trigger, opts.rivalColumn.trigger],
+        ["Results and tone", COVE_FACTS.tone, opts.rivalColumn.tone],
+        ["Partner support", COVE_FACTS.partner, opts.rivalColumn.partner],
+        ["Platforms", COVE_FACTS.platforms, opts.rivalColumn.platforms],
+        ["Price", COVE_FACTS.price, opts.rivalColumn.price],
+      ],
+    },
+    sections: [
+      {
+        heading: `What ${rival} does well`,
+        paragraphs: [`According to its own listing and website:`],
+        bullets: opts.rivalStrengths,
+      },
+      {
+        heading: "What Cove IVF focuses on",
+        paragraphs: [],
+        bullets: [
+          "Your clinic's sheet, not a template: photo, typing or voice, then line-by-line confirmation before anything is scheduled",
+          "Missed doses stay on screen until you mark them taken; they're never quietly dropped",
+          "A trigger shot reminder that repeats until you confirm it (still set a backup alarm)",
+          "Injection sites on a body map, medication inventory, appointments, lab results and embryo records",
+          "IVF, IUI, egg freezing and frozen embryo transfer cycles",
+          "Partner Mode, and 9 app languages on iPhone and Android",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          `Choose ${rival} if ${opts.chooseRival}`,
+          "Choose Cove IVF if your biggest worry is getting a changing medication schedule right, night after night, and you want reminders that don't let a dose slip by unnoticed.",
+          "Whichever app you use, your clinic's instructions are the source of truth. Neither app replaces your clinic or gives medical advice.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: `Is Cove IVF a good alternative to ${rival}?`,
+        answer: `It can be, if medication tracking and reminders are your priority. Cove IVF turns your clinic's medication sheet into confirmed dose and trigger-shot reminders. ${rival} has different strengths, described above. Try both. Each is free to download.`,
+      },
+      {
+        question: `Can I move my data from ${rival} to Cove IVF?`,
+        answer:
+          "There's no direct import. The quickest way is to photograph your current clinic medication sheet in Cove IVF and confirm each line.",
+      },
+      {
+        question: "Do either of these apps give medical advice?",
+        answer: "No. Both are organisational tools. Follow your clinic's instructions and contact them with any medical question.",
+      },
+    ],
+    sources: [opts.rivalSource, ...(opts.extraSources ?? []), COMPARISON_SOURCES.coveIos, COMPARISON_SOURCES.covePlay],
+    placement: opts.placement,
+    ctaHeading: "Try Cove IVF with your own protocol.",
+    ctaBody: "Photograph your clinic's sheet, confirm it, and see your plan as reminders in a few minutes.",
+  };
+}
+
+export const COMPARISON_PAGES: LandingPage[] = [
+  versusPage({
+    slug: "embie",
+    rival: "Embie",
+    rivalSource: COMPARISON_SOURCES.embie,
+    rivalSummary:
+      "Embie, according to its listing, focuses on a medication and appointment calendar, cycle reports that summarise past cycles, egg and embryo reports, and a community for sharing experiences.",
+    rivalStrengths: [
+      "A calendar for IVF appointments and medications",
+      "Tracking of diagnosis, treatment cycles, and egg and embryo reports",
+      "Custom reports that summarise each previous cycle",
+      "A community feature for sharing experiences with other users",
+    ],
+    rivalColumn: {
+      capture: "Log medications and appointments in its calendar",
+      trigger: NOT_LISTED,
+      tone: NOT_LISTED,
+      partner: NOT_LISTED,
+      platforms: "iPhone (check Google Play for Android)",
+      price: "Free download with subscriptions (see listing)",
+    },
+    chooseRival: "cycle-by-cycle reports and a built-in community matter most to you.",
+    placement: "compare_embie",
+  }),
+  versusPage({
+    slug: "embraya",
+    rival: "Embraya",
+    rivalSource: COMPARISON_SOURCES.embraya,
+    rivalSummary:
+      "Embraya, according to its listing, offers guided scheduling, reminders, medication inventory and injection side rotation, with support for multiple cycles and treatment milestones.",
+    rivalStrengths: [
+      "Guided scheduling and reminders",
+      "Medication inventory tracking and injection side rotation",
+      "Switching between cycles while keeping past treatments and results organised",
+      "Milestones that mark progress points during treatment",
+      "Built by IVF patients, according to the company",
+    ],
+    rivalColumn: {
+      capture: "Guided scheduling (see listing)",
+      trigger: NOT_LISTED,
+      tone: "Milestones to mark progress (see listing)",
+      partner: NOT_LISTED,
+      platforms: "iPhone (check Google Play for Android)",
+      price: "Free download with subscriptions (see listing)",
+    },
+    chooseRival: "guided scheduling and milestone tracking suit how you like to plan.",
+    placement: "compare_embraya",
+  }),
+  versusPage({
+    slug: "berry",
+    rival: "Berry",
+    rivalSource: COMPARISON_SOURCES.berry,
+    extraSources: [COMPARISON_SOURCES.berryLaunch],
+    rivalSummary:
+      "Berry Fertility Tracker, according to its listing and launch announcement, offers step-by-step treatment guides, medication tracking with barcode scanning, milestone calendars, a glossary, shared access for a support partner and chat with the Berry team.",
+    rivalStrengths: [
+      "Step-by-step guides for IVF, IUI, egg freezing and embryo transfer",
+      "Medication tracking, including barcode scanning",
+      "Milestone calendars and a fertility glossary",
+      "Shareable access for a support partner",
+      "Chat with the Berry team for treatment questions and emotional support",
+    ],
+    rivalColumn: {
+      capture: "Medication tracking with barcode scanning",
+      trigger: NOT_LISTED,
+      tone: NOT_LISTED,
+      partner: "Shareable access for a support partner",
+      platforms: "iPhone and Android",
+      price: "Free and premium plans (see listing)",
+    },
+    chooseRival: "you want treatment guides and the option to chat with a support team.",
+    placement: "compare_berry",
+  }),
+  {
+    path: "/best-ivf-apps",
+    name: "Best IVF apps",
+    title: "Best IVF Apps in 2026: Trackers Compared Fairly | Cove IVF",
+    description:
+      "A fair list of IVF tracking apps in 2026: Cove IVF, Embie, Embraya, Berry, Alife Health and Naula, with what each one is built for and how to choose.",
+    h1: "The best IVF apps in 2026, compared fairly",
+    disclosure: DISCLOSURE,
+    answer:
+      "There's no single best IVF app. It depends on what's hardest for you. For getting a changing medication schedule into reminders, look at Cove IVF, Embraya or Naula. For treatment guides and team chat, look at Berry. For cycle reports and community, look at Embie. Alife Health, according to its listing, adds detailed medication alarms. All are free to download, so try two with your own protocol.",
+    intro: "We make Cove IVF, so we put it first, and we've tried to describe every app here the way it describes itself.",
+    table: {
+      caption: "IVF apps and what each focuses on",
+      headers: ["App", "Built around", "Platforms"],
+      rows: [
+        ["Cove IVF", "Clinic medication sheet → confirmed dose and trigger-shot reminders; IVF, IUI, egg freezing, FET", "iPhone, Android"],
+        ["Embie", "Medication and appointment calendar, cycle reports, community", "iPhone (check Google Play)"],
+        ["Embraya", "Guided scheduling, reminders, inventory, injection side rotation, milestones", "iPhone (check Google Play)"],
+        ["Berry Fertility Tracker", "Treatment guides, medication tracking with barcode scanning, partner access, team chat", "iPhone, Android"],
+        ["Alife Health", "Medication alarms and reminders with dose details and notes", "iPhone (check Google Play)"],
+        ["Naula", "Medication reminders and alerts for dates and times", "iPhone (check Google Play)"],
+      ],
+    },
+    sections: [
+      {
+        heading: "How to choose",
+        paragraphs: [],
+        bullets: [
+          "Start with your hardest problem: remembering doses, understanding treatment steps, or feeling less alone",
+          "Test it with your real protocol for a few days before relying on it",
+          "Check how reminders behave on your phone with silent mode on, and keep a backup alarm for the trigger",
+          "Read the privacy policy, because these apps hold health data",
+          "Check the current store listing for price, platforms and features",
+        ],
+      },
+      {
+        heading: "What none of these apps should do",
+        paragraphs: [
+          "An IVF app should never replace your clinic, choose your doses or predict whether a cycle will work. If an app's advice ever conflicts with your clinic's instructions, follow your clinic.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a free IVF tracker app?",
+        answer:
+          "All the apps listed are free to download. Most offer paid subscriptions for full features. Check each listing for what's included for free.",
+      },
+      {
+        question: "Which IVF app has the best injection reminders?",
+        answer:
+          "Test them with silent mode on. Cove IVF keeps a missed dose on screen until you mark it taken and repeats the trigger reminder until you confirm it. Alife Health, Embraya and Naula also describe medication reminders on their listings.",
+      },
+      {
+        question: "Can an IVF app tell me if my cycle will work?",
+        answer: "No. Outcomes depend on many medical factors only your clinic can assess. Be wary of any app that suggests otherwise.",
+      },
+    ],
+    sources: [
+      COMPARISON_SOURCES.coveIos,
+      COMPARISON_SOURCES.embie,
+      COMPARISON_SOURCES.embraya,
+      COMPARISON_SOURCES.berry,
+      COMPARISON_SOURCES.alife,
+      COMPARISON_SOURCES.naula,
+    ],
+    placement: "compare_best_apps",
+    ctaHeading: "Medication schedule your biggest worry?",
+    ctaBody: "Try Cove IVF with your own clinic sheet. It's free to download.",
+  },
+];
+
+/** Every search landing page, including comparisons. */
+export const ALL_LANDING_PAGES: LandingPage[] = [...LANDING_PAGES, ...COMPARISON_PAGES];
+
 export function landingPage(path: string): LandingPage {
-  const page = LANDING_PAGES.find((p) => p.path === path);
+  const page = ALL_LANDING_PAGES.find((p) => p.path === path);
   if (!page) throw new Error(`Unknown landing page: ${path}`);
   return page;
 }
